@@ -7,6 +7,36 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.newsxphere.com/business/sensex-friday-close-83796-rbi-rally-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-nine-draw-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/us-jobs-shock-november-payrolls-minus-6000-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/openai-revenue-stall-gpt-62-wsj-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/nvidia-10q-delay-stock-falls-trump-defends-huang-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/world/india-new-zealand-christchurch-test-day-five-rain-draw-2026/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -529,4 +559,5 @@
     <priority>0.8</priority>
   </url>
 </urlset>
+
 
