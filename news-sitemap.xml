@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-ten-preview-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T09:30:00+05:30</news:publication_date>
+      <news:title>Two Points Down, Five Games Left — Tonight Gukesh Must Start Winning</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/odisha-spurious-liquor-tragedy-balasore-deaths-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T09:30:00+05:30</news:publication_date>
+      <news:title>37 Dead in Balasore After Suspected Spurious Liquor — and the Official Count Still Doesn't Match</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/ai-cryptography-weakness-bitcoin-crash-40906-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T09:30:00+05:30</news:publication_date>
+      <news:title>AI Found a Crack in the Internet's Locks — and Bitcoin Fell to Its Lowest Since January 2024</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/spicejet-halts-all-flights-december-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T09:30:00+05:30</news:publication_date>
+      <news:title>SpiceJet Has Stopped Flying — All Scheduled Flights Grounded Till 10 December</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/delimitation-ratification-race-states-monday-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T09:30:00+05:30</news:publication_date>
+      <news:title>The Ratification Race Starts Monday — 14 States Must Say Yes Before the Delimitation Bill Becomes Law</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/business/sensex-friday-close-83796-rbi-rally-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,83 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-05T09:30:00+05:30</news:publication_date>
       <news:title>Nvidia Fell 7.81% as Its 10-Q Delay Became Official — the Day After Huang's Senate Testimony</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/india-new-zealand-christchurch-test-day-five-rain-draw-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:30:00+05:30</news:publication_date>
-      <news:title>The Rain Won the Final Day in Christchurch — India and New Zealand Share a 0–0 Series</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-games-six-seven-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:30:00+05:30</news:publication_date>
-      <news:title>25 Moves of Shock, Then Eight Seconds From Disaster</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/rbi-mpc-december-2026-rate-decision-preview-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:30:00+05:30</news:publication_date>
-      <news:title>The RBI Went Big — 50 bps to 6.00%, and the Loudest Voice in the Room Was Right</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/delimitation-bill-rajya-sabha-passes-177-65-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:30:00+05:30</news:publication_date>
-      <news:title>177–65: The Delimitation Bill Clears Parliament — and Now 14 States Must Say Yes</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/sensex-falls-263-points-thursday-rbi-decision-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:30:00+05:30</news:publication_date>
-      <news:title>Three Falls, Then a Friday Rebound — the RBI's 50 bps Hike Sent the Banks Soaring</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-eight-draw-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:30:00+05:30</news:publication_date>
-      <news:title>The Quietest Game of the Match — and Gukesh Still Has Not Won One</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/jensen-huang-senate-testimony-smuggling-admission-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:30:00+05:30</news:publication_date>
-      <news:title>"I Do Believe Computers Are Being Smuggled With Our Chips in It" — Huang's Reversal in the Senate</news:title>
     </news:news>
   </url>
 </urlset>
