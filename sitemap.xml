@@ -7,6 +7,30 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-ten-draw-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/delimitation-ratification-day-one-states-vote-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/f1-abu-dhabi-gp-verstappen-wins-finale-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/modi-madurai-deepathoon-helicopter-darshan-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-ten-preview-2026/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -589,5 +613,6 @@
     <priority>0.8</priority>
   </url>
 </urlset>
+
 
 
