@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-ten-draw-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
+      <news:title>Gukesh Missed His Best Chance Yet — and Sindarov Leads 6–4 With Four Games Left</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/delimitation-ratification-day-one-states-vote-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
+      <news:title>The First Ratification Day — Six States Take Up the Delimitation Bill Today</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/f1-abu-dhabi-gp-verstappen-wins-finale-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
+      <news:title>The Old King Stole the Finale — Verstappen Passed Piastri on the Penultimate Lap</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/modi-madurai-deepathoon-helicopter-darshan-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
+      <news:title>He Didn't Climb the Hill — Modi Circled It by Helicopter, Then Turned a Lamp Row Into a Political Charge</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-ten-preview-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +97,6 @@
       </news:publication>
       <news:publication_date>2026-12-06T09:30:00+05:30</news:publication_date>
       <news:title>The Ratification Race Starts Monday — 14 States Must Say Yes Before the Delimitation Bill Becomes Law</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/sensex-friday-close-83796-rbi-rally-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T09:30:00+05:30</news:publication_date>
-      <news:title>The RBI Hiked 50 bps — and the Market First Fell 400 Points, Then Rallied Anyway</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-nine-draw-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T09:30:00+05:30</news:publication_date>
-      <news:title>Gukesh Went All-In With a Gamble Nobody Had Tried in a World Championship — and Still Escaped With a Draw</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/us-jobs-shock-november-payrolls-minus-6000-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T09:30:00+05:30</news:publication_date>
-      <news:title>America Lost 6,000 Jobs in November — and the Market Fell Anyway, For a Different Reason</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/openai-revenue-stall-gpt-62-wsj-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T09:30:00+05:30</news:publication_date>
-      <news:title>OpenAI's Revenue Has Stopped Growing — and GPT-6.2 Is the Reason</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/nvidia-10q-delay-stock-falls-trump-defends-huang-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T09:30:00+05:30</news:publication_date>
-      <news:title>Nvidia Fell 7.81% as Its 10-Q Delay Became Official — the Day After Huang's Senate Testimony</news:title>
     </news:news>
   </url>
 </urlset>
