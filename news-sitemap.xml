@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-twelve-queen-sacrifice-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
+      <news:title>The Birthday Boy Took It All Back — Sindarov's Queen Sacrifice Leaves Gukesh One Loss From Losing the Crown</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/delimitation-ratification-day-two-maharashtra-sixth-state-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
+      <news:title>Six Down, Eight to Go — Maharashtra Joins the Yes Column as Five More States Vote Today</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/sensex-wednesday-fed-decision-day-nifty-26000-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
+      <news:title>Sensex Holds Its Breath — the Fed Decides Tonight, and Dalal Street Is Waiting</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/nvidia-10q-deadline-day-filing-due-fed-day-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
+      <news:title>Nvidia's $130 Question — the 10-Q Lands Today, or the Clock Runs Out</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/india-eu-free-trade-deal-coreper-signing-nod-december-9-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
+      <news:title>The Mother of All Deals Reaches the Signing Table — EU Envoys Decide Today</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-eleven-win-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-08T09:30:00+05:30</news:publication_date>
       <news:title>The Biggest Merger in History Is Off — Tesla and SpaceX Couldn't Agree on the Price</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-ten-draw-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
-      <news:title>Gukesh Missed His Best Chance Yet — and Sindarov Leads 6–4 With Four Games Left</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/delimitation-ratification-day-one-states-vote-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
-      <news:title>The First Ratification Day — Six States Take Up the Delimitation Bill Today</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/sensex-monday-open-fed-preview-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
-      <news:title>After the Bank-Led Rally, the Market Opens to a Split Signal — and the Fed Decides on Wednesday</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/f1-abu-dhabi-gp-verstappen-wins-finale-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
-      <news:title>The Old King Stole the Finale — Verstappen Passed Piastri on the Penultimate Lap</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/modi-madurai-deepathoon-helicopter-darshan-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T09:30:00+05:30</news:publication_date>
-      <news:title>He Didn't Climb the Hill — Modi Circled It by Helicopter, Then Turned a Lamp Row Into a Political Charge</news:title>
     </news:news>
   </url>
 </urlset>
