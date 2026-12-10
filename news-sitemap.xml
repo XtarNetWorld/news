@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-thirteen-preview-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
+      <news:title>One Draw From the Crown — Tonight Gukesh Must Win With Black, or Sindarov Is World Champion</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/fed-hikes-rates-25-basis-points-warsh-trump-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
+      <news:title>The Fed Hiked Instead of Cutting — and Signalled Two More Hikes Are Coming</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/sensex-thursday-fed-hike-fallout-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
+      <news:title>Sensex Wakes Up to a Hawkish Fed — a Flat Open, and the Rupee in Focus</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/nvidia-10q-filed-controls-not-effective-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
+      <news:title>Nvidia Finally Filed the 10-Q — and Admitted Its Controls Were "Not Effective"</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/india-eu-free-trade-deal-council-greenlights-signing-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
+      <news:title>The Mother of All Deals Is Cleared — India–EU Trade Pact to Be Signed on 16 December</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-twelve-queen-sacrifice-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
       <news:title>The Mother of All Deals Reaches the Signing Table — EU Envoys Decide Today</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-eleven-win-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T09:30:00+05:30</news:publication_date>
-      <news:title>Gukesh Finally Broke Him — First Win of the Match Cuts Sindarov's Lead to 6–5</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/delimitation-ratification-day-one-five-states-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T09:30:00+05:30</news:publication_date>
-      <news:title>Five States Said Yes on Day One — the Delimitation Bill Is a Third of the Way There</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/nipah-scare-telangana-two-deaths-toddy-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T09:30:00+05:30</news:publication_date>
-      <news:title>Two Dead, 350 Contacts Watched — Nipah Returns to Telangana, and Toddy Is the Suspect</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/sensex-tuesday-rally-nifty-crosses-26000-fed-eve-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T09:30:00+05:30</news:publication_date>
-      <news:title>Flat Open, Then a 600-Point Climb — Nifty Crosses 26,000 on Fed Eve</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/tesla-spacex-merger-called-off-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T09:30:00+05:30</news:publication_date>
-      <news:title>The Biggest Merger in History Is Off — Tesla and SpaceX Couldn't Agree on the Price</news:title>
     </news:news>
   </url>
 </urlset>
