@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/culture/sindarov-beats-gukesh-world-chess-champion-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
+      <news:title>Sindarov Is World Champion — a 69-Move Draw Ends Gukesh's Reign at 7.5–5.5</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/wall-street-crash-nvidia-ai-financing-fears-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
+      <news:title>Wall Street Lost 3% in a Day — the AI Boom Ran Into the Question of Who Pays for It</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/huang-one-dollar-salary-nvidia-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
+      <news:title>Huang's Pay Is Now $1 — Nvidia's Filing Puts a Price on the Scandal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/delimitation-ratification-threshold-14-states-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
+      <news:title>Fourteen States Said Yes — the Delimitation Bill Has Cleared Its Hardest Hurdle</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/oyo-prism-ipo-opens-3350-crore-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
+      <news:title>OYO's Parent Opens Its ₹3,350-Crore IPO at ₹12–13 — a Third Attempt, at a Quarter of Its Peak Value</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-thirteen-preview-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
       <news:title>The Mother of All Deals Is Cleared — India–EU Trade Pact to Be Signed on 16 December</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-twelve-queen-sacrifice-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
-      <news:title>The Birthday Boy Took It All Back — Sindarov's Queen Sacrifice Leaves Gukesh One Loss From Losing the Crown</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/delimitation-ratification-day-two-maharashtra-sixth-state-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
-      <news:title>Six Down, Eight to Go — Maharashtra Joins the Yes Column as Five More States Vote Today</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/sensex-wednesday-fed-decision-day-nifty-26000-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
-      <news:title>Sensex Holds Its Breath — the Fed Decides Tonight, and Dalal Street Is Waiting</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/nvidia-10q-deadline-day-filing-due-fed-day-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
-      <news:title>Nvidia's $130 Question — the 10-Q Lands Today, or the Clock Runs Out</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/india-eu-free-trade-deal-coreper-signing-nod-december-9-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T09:30:00+05:30</news:publication_date>
-      <news:title>The Mother of All Deals Reaches the Signing Table — EU Envoys Decide Today</news:title>
     </news:news>
   </url>
 </urlset>
