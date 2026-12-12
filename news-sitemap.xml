@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/world/delimitation-at-least-18-states-ratified-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
+      <news:title>At Least 18 States Have Said Yes — the Delimitation Bill Is Now Waiting Only for the President</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/reliance-kg-d6-settlement-16371-crore-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
+      <news:title>Reliance Will Pay ₹16,371 Crore to End a 13-Year Fight Over Gas That Moved Underground</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/oil-war-premium-unwinds-netanyahu-out-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
+      <news:title>Oil Fell 6% in a Day — the Market Started Pricing a Peace That Has Not Happened Yet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/huang-admits-nvidia-chips-diverted-china-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
+      <news:title>“Regrettably, Nvidia Chips Have Been Diverted to China” — Huang Finally Said It Out Loud</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/startups/nasdaq-100-anthropic-in-coreweave-out-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
+      <news:title>Anthropic Walks Into the Nasdaq-100 — and CoreWeave Is Shown the Door Six Months After Arriving</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/culture/sindarov-beats-gukesh-world-chess-champion-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
       <news:title>OYO's Parent Opens Its ₹3,350-Crore IPO at ₹12–13 — a Third Attempt, at a Quarter of Its Peak Value</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/gukesh-sindarov-world-chess-championship-game-thirteen-preview-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
-      <news:title>One Draw From the Crown — Tonight Gukesh Must Win With Black, or Sindarov Is World Champion</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/fed-hikes-rates-25-basis-points-warsh-trump-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
-      <news:title>The Fed Hiked Instead of Cutting — and Signalled Two More Hikes Are Coming</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/sensex-thursday-fed-hike-fallout-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
-      <news:title>Sensex Wakes Up to a Hawkish Fed — a Flat Open, and the Rupee in Focus</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/nvidia-10q-filed-controls-not-effective-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
-      <news:title>Nvidia Finally Filed the 10-Q — and Admitted Its Controls Were "Not Effective"</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/india-eu-free-trade-deal-council-greenlights-signing-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T09:30:00+05:30</news:publication_date>
-      <news:title>The Mother of All Deals Is Cleared — India–EU Trade Pact to Be Signed on 16 December</news:title>
     </news:news>
   </url>
 </urlset>
