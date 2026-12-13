@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/world/delimitation-now-law-107th-amendment-women-reservation-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
+      <news:title>Delimitation Is Now Law — and the Lok Sabha You Know Is About to Grow by Half</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/india-canada-cepa-negotiations-concluded-ottawa-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
+      <news:title>India and Canada Just Closed a Trade Deal Years in the Making — Tariffs on Over 95% of Trade Will Fall</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/sim-binding-whatsapp-messaging-apps-india-january-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
+      <news:title>Your WhatsApp Will Soon Check Your SIM Is Really in Your Phone — What Changes on 1 January</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/india-women-test-draw-south-africa-gqeberha-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
+      <news:title>India Needed 178 in 28 Overs. Then Four Wickets Fell for Eight Runs — and a Draw Felt Like a Loss</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/ukraine-russia-holiday-ceasefire-prisoner-swap-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
+      <news:title>Nine Quiet Days? Ukraine and Russia Agree Holiday Ceasefires — and 3,404 Prisoners Go Home</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/world/delimitation-at-least-18-states-ratified-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
       <news:title>Anthropic Walks Into the Nasdaq-100 — and CoreWeave Is Shown the Door Six Months After Arriving</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/sindarov-beats-gukesh-world-chess-champion-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
-      <news:title>Sindarov Is World Champion — a 69-Move Draw Ends Gukesh's Reign at 7.5–5.5</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/wall-street-crash-nvidia-ai-financing-fears-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
-      <news:title>Wall Street Lost 3% in a Day — the AI Boom Ran Into the Question of Who Pays for It</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/huang-one-dollar-salary-nvidia-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
-      <news:title>Huang's Pay Is Now $1 — Nvidia's Filing Puts a Price on the Scandal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/delimitation-ratification-threshold-14-states-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
-      <news:title>Fourteen States Said Yes — the Delimitation Bill Has Cleared Its Hardest Hurdle</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/oyo-prism-ipo-opens-3350-crore-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T09:30:00+05:30</news:publication_date>
-      <news:title>OYO's Parent Opens Its ₹3,350-Crore IPO at ₹12–13 — a Third Attempt, at a Quarter of Its Peak Value</news:title>
     </news:news>
   </url>
 </urlset>
