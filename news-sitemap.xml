@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/world/modi-miami-g20-trump-bilateral-trade-deal-watch-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
+      <news:title>Modi Is in Miami, Trump Says the Trade Deal Is “Going Fine” — but the Meeting Everyone Wants Is Still Unconfirmed</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/microsoft-azure-outage-indigo-flights-cancelled-restored-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
+      <news:title>A Cloud Went Down in the Night, and by Morning 270 IndiGo Flights Were Gone</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/india-wpi-inflation-11-92-november-cpi-due-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
+      <news:title>Wholesale Inflation Eased to 11.92% — and the Number That Decides Your EMI Lands This Evening</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/india-sri-lanka-odi-kohli-rohit-hundreds-chase-341-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
+      <news:title>Kohli Made 136, Rohit Made 116 — and Sri Lanka Still Chased 341 Like It Was Nothing</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/startups/india-startup-funding-week-390-403-million-fintech-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
+      <news:title>December Was Supposed to Be Quiet. Indian Startups Raised About $400 Million in a Week Anyway</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/world/delimitation-now-law-107th-amendment-women-reservation-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
       <news:title>Nine Quiet Days? Ukraine and Russia Agree Holiday Ceasefires — and 3,404 Prisoners Go Home</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/delimitation-at-least-18-states-ratified-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
-      <news:title>At Least 18 States Have Said Yes — the Delimitation Bill Is Now Waiting Only for the President</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/reliance-kg-d6-settlement-16371-crore-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
-      <news:title>Reliance Will Pay ₹16,371 Crore to End a 13-Year Fight Over Gas That Moved Underground</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/oil-war-premium-unwinds-netanyahu-out-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
-      <news:title>Oil Fell 6% in a Day — the Market Started Pricing a Peace That Has Not Happened Yet</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/huang-admits-nvidia-chips-diverted-china-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
-      <news:title>“Regrettably, Nvidia Chips Have Been Diverted to China” — Huang Finally Said It Out Loud</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/startups/nasdaq-100-anthropic-in-coreweave-out-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-12T09:30:00+05:30</news:publication_date>
-      <news:title>Anthropic Walks Into the Nasdaq-100 — and CoreWeave Is Shown the Door Six Months After Arriving</news:title>
     </news:news>
   </url>
 </urlset>
