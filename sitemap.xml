@@ -7,6 +7,36 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.newsxphere.com/world/modi-miami-g20-trump-bilateral-trade-deal-watch-2026/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/microsoft-azure-outage-indigo-flights-cancelled-restored-2026/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/india-wpi-inflation-11-92-november-cpi-due-2026/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/india-sri-lanka-odi-kohli-rohit-hundreds-chase-341-2026/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/startups/india-startup-funding-week-390-403-million-fintech-2026/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/world/delimitation-now-law-107th-amendment-women-reservation-2026/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -799,6 +829,7 @@
     <priority>0.8</priority>
   </url>
 </urlset>
+
 
 
 
