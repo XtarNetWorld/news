@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/world/india-us-interim-trade-pact-miami-substantial-conclusion-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T09:30:00+05:30</news:publication_date>
+      <news:title>The Meeting Happened, the Handshake Happened — but the India–US Trade Deal Is Not in Force Yet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/india-trade-deficit-record-49-63-billion-november-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T09:30:00+05:30</news:publication_date>
+      <news:title>India Bought $49.63 Billion More Than It Sold in One Month — a Record Nobody Wanted</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/sim-binding-whatsapp-existing-users-logout-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T09:30:00+05:30</news:publication_date>
+      <news:title>Take Your SIM Out, Lose Your WhatsApp: The Rule India Just Brought Back for Existing Users Too</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/avengers-doomsday-advance-booking-record-india-206-crore-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T09:30:00+05:30</news:publication_date>
+      <news:title>The Film Has Not Released. India Has Already Paid ₹206 Crore to Watch It</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/startups/atomberg-oyo-ipo-close-subscription-contrast-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T09:30:00+05:30</news:publication_date>
+      <news:title>One IPO Is 16 Times Subscribed. The Other Cannot Fill Its Book. Both Close at 5 pm Today</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/world/modi-miami-g20-trump-bilateral-trade-deal-watch-2026/</loc>
     <news:news>
       <news:publication>
@@ -53,61 +108,6 @@
       </news:publication>
       <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
       <news:title>December Was Supposed to Be Quiet. Indian Startups Raised About $400 Million in a Week Anyway</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/delimitation-now-law-107th-amendment-women-reservation-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
-      <news:title>Delimitation Is Now Law — and the Lok Sabha You Know Is About to Grow by Half</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/india-canada-cepa-negotiations-concluded-ottawa-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
-      <news:title>India and Canada Just Closed a Trade Deal Years in the Making — Tariffs on Over 95% of Trade Will Fall</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/sim-binding-whatsapp-messaging-apps-india-january-2027/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
-      <news:title>Your WhatsApp Will Soon Check Your SIM Is Really in Your Phone — What Changes on 1 January</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/india-women-test-draw-south-africa-gqeberha-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
-      <news:title>India Needed 178 in 28 Overs. Then Four Wickets Fell for Eight Runs — and a Draw Felt Like a Loss</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/ukraine-russia-holiday-ceasefire-prisoner-swap-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T09:30:00+05:30</news:publication_date>
-      <news:title>Nine Quiet Days? Ukraine and Russia Agree Holiday Ceasefires — and 3,404 Prisoners Go Home</news:title>
     </news:news>
   </url>
 </urlset>
