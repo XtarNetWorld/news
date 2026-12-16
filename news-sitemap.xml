@@ -1,6 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/world/india-eu-free-trade-agreement-signing-brussels-mother-of-all-deals-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>Tonight in Brussels, India Signs the “Mother of All Deals” — and No Tariff Changes Tomorrow Morning</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/ukraine-russia-largest-prisoner-swap-500-each-3404-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>500 Came Home on Tuesday. The Plan Is 3,404 — the Largest Prisoner Swap of the War</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/india-unemployment-4-7-percent-november-plfs-women-participation-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>Unemployment Fell to 4.7%. The More Interesting Number Is Who Started Looking for Work</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/india-australia-canada-aciti-ai-semiconductor-action-plan-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>Three Countries, One Chip Plan: India, Australia and Canada Just Gave Their Tech Pact a To-Do List</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/ipl-2027-auction-goa-kl-rahul-delhi-capitals-captain-66-slots/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>282 Players, 66 Chairs, One New Captain: The IPL Auction Returns to India Today</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/cbse-class-12-geography-important-questions-2027-weightage-map-work/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>CBSE Class 12 Geography Important Questions 2027: Two Books, 35 Marks Each, and 10 Marks of Maps</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/cbse-class-12-psychology-important-questions-2027-weightage/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>CBSE Class 12 Psychology Important Questions 2027: Three Units Hold 38 of 70 Marks</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/jee-advanced-2027-pattern-important-topics-marking-scheme/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>JEE Advanced 2027 Pattern Explained: Two Papers, Partial Marks, and the Topics That Carry the Rank</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/icse-class-10-history-civics-2027-specimen-paper-important-questions/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>ICSE Class 10 History and Civics 2027: The Specimen Pattern, the Choice That Matters, and Important Questions</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/cbse-class-12-physical-education-important-questions-2027-weightage/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:30:00+05:30</news:publication_date>
+      <news:title>CBSE Class 12 Physical Education Important Questions 2027: Biomechanics Leads a Paper Built for High Scores</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/education/cbse-class-9-maths-important-questions-formula-sheet/</loc>
     <news:news>
       <news:publication>
@@ -440,60 +550,4 @@
       <news:title>Atomberg IPO Closes 132.6 Times Subscribed. OYO’s PRISM Just Fills Its Book at 1.74–1.89 Times</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/modi-miami-g20-trump-bilateral-trade-deal-watch-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
-      <news:title>Modi Is in Miami, Trump Says the Trade Deal Is “Going Fine” — but the Meeting Everyone Wants Is Still Unconfirmed</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/microsoft-azure-outage-indigo-flights-cancelled-restored-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
-      <news:title>A Cloud Went Down in the Night, and by Morning 270 IndiGo Flights Were Gone</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/india-wpi-inflation-11-92-november-cpi-due-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
-      <news:title>Wholesale Inflation Eased to 11.92% — and the Number That Decides Your EMI Lands This Evening</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/india-sri-lanka-odi-kohli-rohit-hundreds-chase-341-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
-      <news:title>Kohli Made 136, Rohit Made 116 — and Sri Lanka Still Chased 341 Like It Was Nothing</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/startups/india-startup-funding-week-390-403-million-fintech-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T09:30:00+05:30</news:publication_date>
-      <news:title>December Was Supposed to Be Quiet. Indian Startups Raised About $400 Million in a Week Anyway</news:title>
-    </news:news>
-  </url>
 </urlset>
-
