@@ -493,9 +493,8 @@ Conversation history: ${JSON.stringify(conversationHistory)}`;
     const buildScopedSystemPrompt = userMessage => {
         const normalizedMessage = String(userMessage || '').trim().toLowerCase();
         const isRepeatRequest = /^(say again|repeat|repeat that|again|phir se|dobara|fir se)\b[.!?\s]*$/i.test(normalizedMessage);
-        const isProfileQuestion = /(who|which|what).{0,30}(created|built|made|creator|company)|creator|founder|owner|who are you/i.test(normalizedMessage);
         const lastAssistantAnswer = [...conversationHistory].reverse().find(entry => entry?.role === 'assistant')?.content || '';
-        const recentHistory = conversationHistory.slice(-10).filter(entry => isProfileQuestion || entry?.role !== 'assistant' || !/(Little Angels|NandLal|Vikash|Tannu|Nilu|Sumit|Yash|Ayush|born in 2010)/i.test(String(entry.content || '')));
+        const recentHistory = conversationHistory.slice(-10);
         const repeatInstruction = isRepeatRequest
             ? 'Repeat only the immediately previous assistant answer below. Do not answer with Max Ai profile facts and do not invent a new topic. Previous answer: ' + JSON.stringify(lastAssistantAnswer)
             : 'Answer the current user message directly. Do not repeat an earlier answer unless the user explicitly asks for it.';
