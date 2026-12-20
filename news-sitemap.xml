@@ -1,6 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/tech/ncpcr-draft-guidelines-children-social-media-gaming-autoplay-off-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>Autoplay Off, AI Chatbots Off, Feeds Off: India Just Drafted a New Default for Every Child Online</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/business/essar-ports-dadri-logistics-hub-8000-crore-769-acres-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>A Port Company Just Won India’s Biggest Inland Cargo Hub. Dadri Is Where the Freight Map Changes</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/parliament-winter-session-december-21-30-seven-sittings-six-bills-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>Seven Sittings, Six Bills, Ten Calendar Days: Parliament’s Shortest Winter Test Starts Tomorrow</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/tejas-mk1a-iaf-accept-concessions-25-airframes-hal-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>The Air Force Will Take the Tejas Mk1A With Concessions. After Three Years, That Word Is the Breakthrough</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/india-sri-lanka-u19-womens-asia-cup-final-dubai-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>Two Unbeaten Teams, One Trophy, and the Future of Indian Cricket Playing at 2pm</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/jee-main-definite-integration-properties-area-practice/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>JEE Main Definite Integration: King Property, Odd–Even and Area, Solved Without Brute Force</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/cbse-class-10-light-reflection-refraction-numericals-mirror-lens/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>CBSE Class 10 Light Numericals: Mirror, Lens, Power and Refractive Index, Sign Convention Solved</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/cbse-class-12-electrochemistry-nernst-kohlrausch-faraday-numericals/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>Electrochemistry Class 12: Nernst, Kohlrausch and Faraday Numericals in One Scoring Chapter</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/neet-cell-cycle-division-mitosis-meiosis-practice-questions/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>NEET Cell Cycle and Division: Mitosis, Meiosis Stages and the DNA-Content Traps, With Practice</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/icse-class-10-trigonometry-heights-distances-identities-practice/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
+      <news:title>ICSE Class 10 Trigonometry: Heights and Distances Plus Identities, Solved With Diagrams</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/business/bank-of-japan-rate-hike-1-5-percent-31-year-high-yen-falls-2026/</loc>
     <news:news>
       <news:publication>
@@ -108,116 +218,6 @@
       </news:publication>
       <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
       <news:title>NEET Human Physiology: Breathing, Blood and the Heart — Numbers and Traps That Decide Marks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/modi-zelenskyy-brussels-india-three-part-ukraine-plan-black-sea-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>In Brussels, Zelenskyy Asked India to Do More. Modi’s Answer Is a Corridor, Not a Slogan</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/carlsberg-india-ipo-day-one-subscription-080-times-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>The Brewer Sold the Anchor Book, Then Met the Public: Carlsberg India’s IPO Is 0.80 Times Booked</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/startups/atomberg-oyo-prism-listing-day-december-18-sebi-gmp-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>Listing Day: Atomberg’s Lottery Ticket and OYO’s Question Mark Hit the Market at 10 AM</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/tech/nvidia-pauses-china-chip-shipments-lutnick-hearing-shares-jump-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>Nvidia Stopped Selling China the Chips It Is Allowed to Sell. Washington Applauded, and the Stock Jumped 10%</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/rcb-acquisition-completed-aryaman-birla-chairman-16660-crore-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>₹16,660 Crore Later, RCB Has New Owners — and a Former Cricketer in the Chairman’s Seat</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/jee-main-january-2027-33-day-revision-plan-session-1/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>JEE Main January 2027: A 33-Day Revision Plan to the 20 January Session 1 Start</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/neet-2027-assertion-reason-questions-practice-solutions/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>NEET 2027 Assertion-Reason Questions: The Three-Judgement Method, With Original Practice</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/cbse-class-12-chemistry-physical-chemistry-formula-sheet-numericals-2027/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>CBSE Class 12 Chemistry Physical Chemistry Formula Sheet 2027: 23 Marks of Numericals, Solved</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/isc-class-12-physics-2027-specimen-paper-optics-weightage-numericals/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>ISC Class 12 Physics 2027 Specimen Paper: Optics at 18 of 70, and the Numericals That Matter</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/icse-class-10-hindi-2027-pattern-composition-letter-grammar/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:30:00+05:30</news:publication_date>
-      <news:title>ICSE Class 10 Hindi 2027: No New Specimen — the Official Pattern, Writing Marks and Practice</news:title>
     </news:news>
   </url>
 </urlset>
