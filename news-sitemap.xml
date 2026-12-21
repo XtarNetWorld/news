@@ -1,6 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.newsxphere.com/business/bank-of-maharashtra-cyberattack-92-crore-otp-maker-checker/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>Two Locks Were Picked at Once: How Rs 92.54 Crore Walked Out of a Bank in 1,113 Transfers</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/world/strait-of-hormuz-two-ships-hit-projectile-brent-90/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>Two Ships Hit in One Night in Hormuz, and Nobody Has Claimed It. Brent Noticed by Morning</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/tech/lockheed-c130j-48-aircraft-made-in-india-iaf-mta/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>48 of 60 Hercules, Made in India: Lockheed’s Pitch to Win the Air Force’s Rs 1 Lakh Crore Race</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/startups/savitar-45-million-ai-operating-system-energy-utilities/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>An AI Operating System for Power Grids Just Raised $45 Million. Its Next 1,000 Hires Are Planned in India</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/culture/cochin-carnival-2026-fort-kochi-flag-hoisting/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>A Hundred Flags Went Up in Fort Kochi. The Old Year Has Until Midnight on the 31st</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/cbse-class-10-statistics-probability-mean-median-mode-case-study/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>CBSE Class 10 Statistics and Probability: Mean, Median, Mode and Case-Study Questions, Solved</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/cbse-class-12-accountancy-ratio-analysis-cash-flow-numericals/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>CBSE Class 12 Accountancy: Ratio Analysis and Cash Flow Numericals, With the AS 3 Rules</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/jee-main-vectors-3d-geometry-dot-cross-product-plane-practice/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>JEE Main Vectors and 3D Geometry: Dot, Cross, Triple Product and Planes, Solved Fast</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/neet-photosynthesis-c3-c4-calvin-cycle-photorespiration-practice/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>NEET Photosynthesis: Z-Scheme, Calvin Cycle, C4 Plants and Photorespiration, With Practice</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.newsxphere.com/education/isc-class-12-chemistry-2027-specimen-paper-organic-physical-numericals/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NewsXphere</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T09:30:00+05:30</news:publication_date>
+      <news:title>ISC Class 12 Chemistry 2027 Specimen Pattern: Organic Reasoning and Physical Numericals</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.newsxphere.com/tech/ncpcr-draft-guidelines-children-social-media-gaming-autoplay-off-2026/</loc>
     <news:news>
       <news:publication>
@@ -108,116 +218,6 @@
       </news:publication>
       <news:publication_date>2026-12-20T09:30:00+05:30</news:publication_date>
       <news:title>ICSE Class 10 Trigonometry: Heights and Distances Plus Identities, Solved With Diagrams</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/business/bank-of-japan-rate-hike-1-5-percent-31-year-high-yen-falls-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>Japan Raised Rates to a 31-Year High — and the Yen Fell Anyway. India Is Reading the Same Script</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/chinakuri-mine-blast-42-dead-34-bodies-retrieved-19-missing-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>42 Confirmed Dead, 19 Still Not Found: Inside the Chinakuri Mine Rescue, Six Days On</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/culture/india-sri-lanka-decider-rohit-400-sixes-india-women-newlands-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>One Saturday, Two Series on the Line: Rohit Chases 400 Sixes in Ahmedabad, India’s Women Can Seal It at Newlands</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/startups/dream11-d11-ai-sports-platform-january-2027-pivot-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>Dream11 Is Becoming D11, an AI Sports Platform. What That Actually Means, Nobody Has Said Yet</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/world/supreme-court-ganga-floodplain-construction-ban-satellite-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>No Construction on the Ganga’s Floodplain, Watched From Space: The Supreme Court Just Drew a Line in the River</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/jee-main-rotational-motion-moment-of-inertia-rolling-practice/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>JEE Main Rotational Motion: Moment of Inertia, Torque and Rolling Without Slipping, Solved</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/cbse-class-10-electricity-numericals-series-parallel-power/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>CBSE Class 10 Electricity Numericals: Series, Parallel, Power and Heating Effect, Solved Step by Step</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/icse-class-10-geography-map-work-topo-sheet-india-map/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>ICSE Class 10 Geography Map Work: The 20 Compulsory Marks, Topo Sheets and the India Map Decoded</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/cbse-class-12-coordination-compounds-iupac-isomerism-cft/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>Coordination Compounds Class 12: IUPAC Naming, Isomerism, VBT and CFT in One Scoring Chapter</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.newsxphere.com/education/neet-biology-breathing-body-fluids-circulation-practice/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NewsXphere</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T09:30:00+05:30</news:publication_date>
-      <news:title>NEET Human Physiology: Breathing, Blood and the Heart — Numbers and Traps That Decide Marks</news:title>
     </news:news>
   </url>
 </urlset>
