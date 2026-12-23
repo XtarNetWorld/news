@@ -2426,7 +2426,24 @@ const renderStoryGrid = (items) => {
 const renderRelatedArticles = () => {
     if (!relatedGrid) return;
     const currentId = getCurrentArticleId();
-    const related = articles.filter(article => article.id !== currentId).slice(0, 6);
+    const current = articles.find(article => article.id === currentId);
+    const classOf = (a) => { const m = `${a.slug || ''} ${a.title || ''}`.toLowerCase().match(/class[- ](4|5|6|7|8|9|10|11|12)\b/); return m ? m[1] : ''; };
+    const wordsOf = (a) => new Set(`${a.title || ''} ${(a.keywords || []).join(' ')}`.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3));
+    const currentWords = current ? wordsOf(current) : new Set();
+    const currentClass = current ? classOf(current) : '';
+    const score = (a) => {
+        let n = 0;
+        if (current && a.category === current.category) n += 10;
+        if (currentClass && classOf(a) === currentClass) n += 8;
+        wordsOf(a).forEach(w => { if (currentWords.has(w)) n += 1; });
+        return n;
+    };
+    const related = articles
+        .filter(article => article.id !== currentId)
+        .map(article => ({ article, s: score(article) }))
+        .sort((x, y) => y.s - x.s)
+        .slice(0, 6)
+        .map(x => x.article);
     relatedGrid.innerHTML = related.length
         ? related.map(articleCardTemplate).join('')
         : '<p class="empty-state">More published NewsXphere articles will appear here automatically.</p>';
