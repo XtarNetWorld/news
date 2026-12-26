@@ -1,5 +1,5 @@
 {
-  "note": "All 27 job cards now render in the screenshot style (hero image, company, HIRING pill, chips, location/experience/type, last date, heart, Apply). jobdata.json expanded from 2 to 27 jobs; grid uses job card for Jobs category. English only.",
-  "updated": "2026-12-26T23:55:00+05:30",
-  "version": "2026-12-26-03"
+  "note": "Job cards now show in pairs of two throughout (homepage, Jobs filter, search) \u2014 all job cards, arranged pair by pair, no random duplicate pair. English only.",
+  "updated": "2026-12-26T23:59:00+05:30",
+  "version": "2026-12-26-04"
 }
