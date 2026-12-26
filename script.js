@@ -2374,7 +2374,21 @@ const cardForArticle = (article, index = 0) => {
     if (article.category === 'Jobs') { const job = jobById(article.id); if (job) return jobCardTemplate(job); }
     return articleCardTemplate(article, index);
 };
-const randomJobPair = () => { const picked = [...jobs].sort(() => Math.random() - 0.5).slice(0, 2); return picked.length === 2 ? `<section class="nx-jobstack" aria-label="Featured jobs">${picked.map(jobCardTemplate).join('')}</section>` : ''; };
+// Job cards always show in pairs of two (one .nx-jobstack = 2 cards).
+const jobPairStack = pair => `<section class="nx-jobstack" aria-label="Jobs"${pair.length === 1 ? ' style="grid-template-rows:1fr"' : ''}>${pair.map(jobCardTemplate).join('')}</section>`;
+const cardsWithJobPairs = items => {
+    const jobItems = items.filter(article => article.category === 'Jobs' && jobById(article.id));
+    const cards = []; let pendingJob = null; let jobIndex = 0;
+    items.forEach((article, index) => {
+        const job = article.category === 'Jobs' ? jobById(article.id) : null;
+        if (!job) { cards.push(articleCardTemplate(article, index)); return; }
+        jobIndex += 1;
+        if (pendingJob) { cards.push(jobPairStack([pendingJob, job])); pendingJob = null; }
+        else if (jobIndex === jobItems.length) cards.push(jobPairStack([job])); // odd last job stays in place
+        else pendingJob = job;
+    });
+    return cards;
+};
 const syncJobStackHeight = () => {
     if (!storyGrid || body.classList.contains('results-page')) return;
     const stack = storyGrid.querySelector('.nx-jobstack');
@@ -2420,9 +2434,8 @@ const getFilteredArticles = (value = search ? search.value : '') => {
 const renderStoryGrid = (items) => {
     if (!storyGrid) return;
     storyGrid.dataset.ready = 'true';
-    const cards = items.map(cardForArticle);
-    const activeTopic = document.querySelector('.topic.active')?.dataset.topic || 'All';
-    if (!body.classList.contains('results-page') && activeTopic !== 'Jobs' && jobs.length >= 2) cards.splice(Math.min(2, cards.length), 0, randomJobPair());
+    // All job cards show, arranged pair by pair — homepage, Jobs filter and search alike.
+    const cards = cardsWithJobPairs(items);
     storyGrid.innerHTML = cards.join('');
     syncSaveButtons();
     syncJobSaveButtons();
