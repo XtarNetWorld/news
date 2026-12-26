@@ -2369,6 +2369,11 @@ const articleCardTemplate = (article, index = 0) => `
 
 const jobPlane = `<svg class="nx-plane" viewBox="0 0 26 16" aria-hidden="true"><g class="nx-trail"><path d="M0 5H-6M1 9H-8M-1 12H-4"/></g><path d="M4 10 2 2h3l4.5 8"/><path class="nx-plane-body" d="M3.5 10H20c2.8 0 4.6 1.1 4.6 2.2S22.8 14.4 20 14.4H7c-1.9 0-3.1-1.6-3.5-4.4z"/><path d="M16.8 14.4 12.6 17h-3l2.4-2.8"/><path d="M9 12.4h10.5" stroke-dasharray=".01 2.2"/></svg>`;
 const jobCardTemplate = job => `<article class="nx-job${job.featured ? ' nx-job--feature' : ''}" data-tint="${escapeHtml(job.tint || 'sage')}" style="--job-img:url('${escapeHtml(job.image || '')}')"><span class="nx-job__bgimg" aria-hidden="true"></span><header class="nx-job__top"><span class="nx-job__logo" aria-hidden="true">${escapeHtml(job.logo || job.company?.[0] || 'J')}</span><div class="nx-job__who"><span class="nx-job__co"><span class="nx-job__company">${escapeHtml(job.company)}</span><svg class="nx-job__verified" viewBox="0 0 24 24" role="img" aria-label="Verified employer"><path d="M12 2.5l2.4 1.7 2.9-.1 1 2.7 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-1 2.7-2.9-.1L12 21.5l-2.4-1.7-2.9.1-1-2.7-2.4-1.7.9-2.8.9 2.8 2.4 1.7 1 2.7 2.9-.1z"/><path d="M8.5 12.2l2.5 2.5 4.5-4.9" class="tick"/></svg></span><span class="nx-job__time">${escapeHtml(job.posted || '')}</span></div><span class="nx-job__badge" data-badge="${job.urgent ? 'urgent' : String(job.badge || 'Hiring').toLowerCase()}">${escapeHtml(job.badge || 'Hiring')}</span></header><h3 class="nx-job__title"><a href="${escapeHtml(job.applyUrl || '#')}">${escapeHtml(job.title)}</a></h3><p class="nx-job__pitch">${escapeHtml(job.summary || '')}</p><div class="nx-job__tags">${(job.skills || []).slice(0, 3).map(skill => `<span>${escapeHtml(skill)}</span>`).join('')}</div><dl class="nx-job__facts"><div><dt>Location</dt><dd>${escapeHtml(job.location)}${job.mode ? `<em>${escapeHtml(job.mode)}</em>` : ''}</dd></div><div><dt><span class="nx-long">Experience</span><span class="nx-short">Exp.</span></dt><dd>${escapeHtml(job.experience)}</dd></div><div><dt>Job type</dt><dd>${escapeHtml(job.type)}</dd></div></dl><footer class="nx-job__foot"><div class="nx-job__offer"><span class="nx-job__pay">${escapeHtml(job.salary)} <small>${escapeHtml(job.unit || '')}</small></span><span class="nx-job__deadline"${job.urgent ? ' data-urgent="true"' : ''}>${escapeHtml(job.deadline || '')}</span></div><div class="nx-job__acts"><button class="nx-job__send" type="button" aria-pressed="false" aria-label="Save ${escapeHtml(job.title)}" title="Save this job" data-job-save="${escapeHtml(job.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nx-heart" d="M12 20.3s-7.3-4.4-9.7-8.9C.9 8 2.3 4.7 5.6 4.2a5 5 0 0 1 6.4 2 5 5 0 0 1 6.4-2c3.3.5 4.7 3.8 3.3 7.2-2.4 4.5-9.7 8.9-9.7 8.9z"/></svg></button><a class="nx-job__apply" href="${escapeHtml(job.applyUrl || '#')}" target="_blank" rel="noopener" aria-label="Apply for ${escapeHtml(job.title)} at ${escapeHtml(job.company)}">Apply <i>${jobPlane}</i></a></div></footer></article>`;
+const jobById = id => jobs.find(job => job.id === id);
+const cardForArticle = (article, index = 0) => {
+    if (article.category === 'Jobs') { const job = jobById(article.id); if (job) return jobCardTemplate(job); }
+    return articleCardTemplate(article, index);
+};
 const randomJobPair = () => { const picked = [...jobs].sort(() => Math.random() - 0.5).slice(0, 2); return picked.length === 2 ? `<section class="nx-jobstack" aria-label="Featured jobs">${picked.map(jobCardTemplate).join('')}</section>` : ''; };
 const syncJobStackHeight = () => {
     if (!storyGrid || body.classList.contains('results-page')) return;
@@ -2415,8 +2420,9 @@ const getFilteredArticles = (value = search ? search.value : '') => {
 const renderStoryGrid = (items) => {
     if (!storyGrid) return;
     storyGrid.dataset.ready = 'true';
-    const cards = items.map(articleCardTemplate);
-    if (!body.classList.contains('results-page') && jobs.length >= 2) cards.splice(Math.min(2, cards.length), 0, randomJobPair());
+    const cards = items.map(cardForArticle);
+    const activeTopic = document.querySelector('.topic.active')?.dataset.topic || 'All';
+    if (!body.classList.contains('results-page') && activeTopic !== 'Jobs' && jobs.length >= 2) cards.splice(Math.min(2, cards.length), 0, randomJobPair());
     storyGrid.innerHTML = cards.join('');
     syncSaveButtons();
     syncJobSaveButtons();
