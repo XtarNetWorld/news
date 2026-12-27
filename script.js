@@ -3004,3 +3004,53 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     });
   }
 })();
+
+/* NewsXphere scroll-down cue (27 Dec 2026): circle with down arrow below the
+   byline on article pages, so readers see more content below. Click smooth-
+   scrolls 80% of the screen height, then hides. In-flow (not fixed), so it
+   never overlaps the Max Ai button. Stores nothing, clears nothing. */
+(function () {
+  function init() {
+    var header = document.querySelector('.post-header');
+    if (!header || document.querySelector('.nx-scroll-cue')) return;
+    var anchor = header.querySelector('.post-meta-row') || header;
+    var style = document.createElement('style');
+    style.textContent =
+      '.nx-scroll-cue{display:flex;justify-content:center;margin:18px 0 4px}' +
+      '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite;transition:opacity .35s ease,transform .35s ease}' +
+      '.nx-scroll-cue button:hover{background:#07332f}' +
+      '.nx-scroll-cue button:focus-visible{outline:3px solid #c65a3a;outline-offset:3px}' +
+      '.nx-scroll-cue svg{width:20px;height:20px;display:block}' +
+      '.nx-scroll-cue.nx-cue-hide{opacity:0;pointer-events:none}' +
+      '.nx-scroll-cue.nx-cue-hide button{transform:translateY(6px)}' +
+      '@keyframes nx-cue-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}' +
+      '@media (prefers-reduced-motion: reduce){.nx-scroll-cue button{animation:none}}' +
+      'html[data-theme="dark"] .nx-scroll-cue button,body.dark .nx-scroll-cue button{background:#fff8ec;color:#07332f;border-color:#fff8ec}';
+    document.head.appendChild(style);
+    var wrap = document.createElement('div');
+    wrap.className = 'nx-scroll-cue';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Scroll down to read more');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m5 13 7 7 7-7"/></svg>';
+    wrap.appendChild(btn);
+    anchor.insertAdjacentElement('afterend', wrap);
+    var done = false;
+    function hide() {
+      if (done) return;
+      done = true;
+      wrap.classList.add('nx-cue-hide');
+      setTimeout(function () { wrap.remove(); }, 400);
+      window.removeEventListener('scroll', onScroll);
+    }
+    function onScroll() { if (window.scrollY > 160) hide(); }
+    btn.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+      hide();
+    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
