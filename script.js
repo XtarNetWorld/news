@@ -3033,14 +3033,15 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:90;line-height:0}' +
       '.nx-scroll-cue.nx-cue-docked{position:absolute;bottom:auto}' +
       '.nx-scroll-cue-anchor{height:72px;margin:0;padding:0}' +
-      '.nx-scroll-cue button{border-radius:999px;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:7px 18px 5px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.25;white-space:nowrap;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
-      '.nx-scroll-cue button:hover{background:#07332f}' +
+      '.nx-scroll-cue button{border-radius:999px;border:1px solid rgba(11,95,86,.18);background:rgba(255,253,248,.82);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);color:#0b5f56;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:7px 18px 5px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.25;white-space:nowrap;box-shadow:0 6px 22px rgba(7,51,47,.22),0 1px 4px rgba(7,51,47,.12),inset 0 1px 0 rgba(255,255,255,.9);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
+      '.nx-scroll-cue button:hover{background:rgba(255,253,248,.95)}' +
       '.nx-scroll-cue button:focus-visible{outline:3px solid #c65a3a;outline-offset:3px}' +
       '.nx-scroll-cue svg{width:18px;height:12px;display:block;transition:transform .35s ease}' +
       '.nx-scroll-cue.nx-cue-docked svg{transform:rotate(180deg)}' +
       '@keyframes nx-cue-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}' +
       '@media (prefers-reduced-motion: reduce){.nx-scroll-cue button{animation:none}.nx-scroll-cue svg{transition:none}}' +
-      'html[data-theme="dark"] .nx-scroll-cue button,body.dark .nx-scroll-cue button{background:#fff8ec;color:#07332f;border-color:#fff8ec}';
+      'html[data-theme="dark"] .nx-scroll-cue button,body.dark .nx-scroll-cue button{background:rgba(18,42,40,.78);color:#fff8ec;border-color:rgba(255,248,236,.25);box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}' +
+      'html[data-theme="dark"] .nx-scroll-cue button:hover,body.dark .nx-scroll-cue button:hover{background:rgba(18,42,40,.92)}';
     document.head.appendChild(style);
     var wrap = document.createElement('div');
     wrap.className = 'nx-scroll-cue';
