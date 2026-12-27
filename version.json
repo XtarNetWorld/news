@@ -1,5 +1,5 @@
 {
-  "note": "Deindex recovery phase 1: top 30 pages restructured with varied content structure within NewsXphere theme (jobs, JEE/NEET, CBSE sample papers, DS features). No URL changes.",
-  "updated": "2026-12-27T08:48:16+05:30",
-  "version": "2026-12-27-02"
+  "note": "Content UI samples: JEE checker timeline-rail UI and BHEL countdown-checklist UI, visibly different in-content structure within NewsXphere theme. No URL changes.",
+  "updated": "2026-12-27T11:00:00+05:30",
+  "version": "2026-12-27-03"
 }
