@@ -1,5 +1,5 @@
 {
-  "note": "Read more button truly water-glassy (Monu): transparent rgba .38 background like app search bar, blur 20px saturate 1.9, glass border/highlights, wider 212px pill holding left-right, teal text, chevron below without tail; fixed bottom centre z90, click +80%, docks flipping to Back to top. Dark glass variant. Script.js only.",
+  "note": "Read more button water-glassy, size unchanged from v10 (Monu: length/width sahi hai): transparent rgba .38, blur 20px saturate 1.9, glass border/highlights, original padding 7px 18px 5px no min-width, teal text, chevron below without tail; fixed bottom centre z90, click +80%, docks flipping to Back to top.",
   "updated": "2026-12-27T21:52:00+05:30",
-  "version": "2026-12-27-17"
+  "version": "2026-12-27-18"
 }
