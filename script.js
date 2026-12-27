@@ -3005,27 +3005,25 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   }
 })();
 
-/* NewsXphere scroll-down cue (27 Dec 2026, v3): circle with down arrow,
+/* NewsXphere scroll-down cue (27 Dec 2026, v4): circle with down arrow,
    position fixed like the Max Ai bot button — bottom centre of the screen
    (left:50%, translateX(-50%)), above the safe area, z-index below Max Ai
    (docked 10000 / chat 100000+) and centred so it never overlaps the
-   bottom-right bot. Stays fixed while scrolling until clicked (smooth-scrolls
-   80% of the screen height, then hides) or the reader scrolls deep.
+   bottom-right bot. PERMANENT (Monu: "gayab na ho"): always visible on
+   article pages; every click smooth-scrolls another 80% of the screen
+   height, repeatedly. Never hides or removes itself.
    Stores nothing, clears nothing. */
 (function () {
   function init() {
     var header = document.querySelector('.post-header');
     if (!header || document.querySelector('.nx-scroll-cue')) return;
-    if (window.scrollY > window.innerHeight * 1.2) return;
     var style = document.createElement('style');
     style.textContent =
-      '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:900;line-height:0;transition:opacity .35s ease,transform .35s ease}' +
-      '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite;transition:opacity .35s ease,transform .35s ease}' +
+      '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:900;line-height:0}' +
+      '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
       '.nx-scroll-cue button:hover{background:#07332f}' +
       '.nx-scroll-cue button:focus-visible{outline:3px solid #c65a3a;outline-offset:3px}' +
       '.nx-scroll-cue svg{width:20px;height:20px;display:block}' +
-      '.nx-scroll-cue.nx-cue-hide{opacity:0;pointer-events:none;transform:translate(-50%,6px)}' +
-      '.nx-scroll-cue.nx-cue-hide button{transform:translateY(6px)}' +
       '@keyframes nx-cue-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}' +
       '@media (prefers-reduced-motion: reduce){.nx-scroll-cue button{animation:none}}' +
       'html[data-theme="dark"] .nx-scroll-cue button,body.dark .nx-scroll-cue button{background:#fff8ec;color:#07332f;border-color:#fff8ec}';
@@ -3038,24 +3036,10 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m5 13 7 7 7-7"/></svg>';
     wrap.appendChild(btn);
     document.body.appendChild(wrap);
-    var done = false;
-    function hide() {
-      if (done) return;
-      done = true;
-      wrap.classList.add('nx-cue-hide');
-      setTimeout(function () { wrap.remove(); }, 400);
-      window.removeEventListener('scroll', onScroll);
-    }
-    function onScroll() {
-      var nearEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
-      if (window.scrollY > window.innerHeight * 1.2 || nearEnd) hide();
-    }
     btn.addEventListener('click', function () {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' });
-      hide();
     });
-    window.addEventListener('scroll', onScroll, { passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
