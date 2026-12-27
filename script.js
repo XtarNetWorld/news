@@ -3041,8 +3041,45 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       '@keyframes nx-cue-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}' +
       '@media (prefers-reduced-motion: reduce){.nx-scroll-cue button{animation:none}.nx-scroll-cue svg{transition:none}}' +
       'html[data-theme="dark"] .nx-scroll-cue button,body.dark .nx-scroll-cue button{background:linear-gradient(135deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.04) 42%,rgba(255,255,255,.10) 100%),rgba(255,255,255,.10);color:#fff8ec;border-color:rgba(255,255,255,.40);box-shadow:0 10px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.22),inset 0 8px 14px -8px rgba(255,255,255,.45),inset 0 -10px 16px -10px rgba(255,255,255,.30);text-shadow:0 1px 2px rgba(0,0,0,.45)}' +
-      'html[data-theme="dark"] .nx-scroll-cue button:hover,body.dark .nx-scroll-cue button:hover{background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 42%,rgba(255,255,255,.14) 100%),rgba(255,255,255,.15)}';
+      'html[data-theme="dark"] .nx-scroll-cue button:hover,body.dark .nx-scroll-cue button:hover{background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 42%,rgba(255,255,255,.14) 100%),rgba(255,255,255,.15)}' +
+      '.nx-scroll-cue button{position:relative;overflow:hidden;isolation:isolate}' +
+      '.nx-scroll-cue button::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 52%,rgba(255,255,255,.18) 78%,rgba(255,255,255,.42) 100%);mix-blend-mode:screen}' +
+      '.nx-scroll-cue button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 2px 0 3px -1px rgba(120,200,255,.55),inset -2px 0 3px -1px rgba(255,170,140,.50),inset 0 3px 6px -3px rgba(255,255,255,.95),inset 0 -4px 8px -4px rgba(20,60,70,.28)}' +
+      '.nx-scroll-cue .nx-cue-label,.nx-scroll-cue button>svg{position:relative;z-index:1}' +
+      '.nx-scroll-cue.nx-liquid button{-webkit-backdrop-filter:url(#nx-liquid-glass) blur(1.5px) saturate(1.7) brightness(1.07);backdrop-filter:url(#nx-liquid-glass) blur(1.5px) saturate(1.7) brightness(1.07)}';
     document.head.appendChild(style);
+    /* Liquid-glass refraction: generated lens displacement map (edge-weighted,
+       so background content bends/curves at the pill rim like Apple WWDC25)
+       applied via backdrop-filter:url() where the browser supports it.
+       Unsupported browsers keep the blur glass fallback above. */
+    try {
+      if (window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#nx-liquid-glass)')) {
+        var mw = 256, mh = 96, cv = document.createElement('canvas');
+        cv.width = mw; cv.height = mh;
+        var cx = cv.getContext('2d'), img = cx.createImageData(mw, mh);
+        for (var yy = 0; yy < mh; yy++) for (var xx = 0; xx < mw; xx++) {
+          var nx = (xx / mw - .5) * 2, ny = (yy / mh - .5) * 2;
+          var d = Math.sqrt(nx * nx * .72 + ny * ny);
+          var edge = Math.max(0, Math.min(1, (d - .45) / .55)); edge = edge * edge;
+          var i = (yy * mw + xx) * 4;
+          img.data[i] = 128 + nx * edge * 120;
+          img.data[i + 1] = 128 + ny * edge * 120;
+          img.data[i + 2] = 128; img.data[i + 3] = 255;
+        }
+        cx.putImageData(img, 0, 0);
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+        svg.innerHTML = '<defs><filter id="nx-liquid-glass" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">' +
+          '<feImage href="' + cv.toDataURL() + '" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G"/>' +
+          '</filter></defs>';
+        document.body.appendChild(svg);
+        document.documentElement.classList.add('nx-liquid-ready');
+        setTimeout(function () { var w = document.querySelector('.nx-scroll-cue'); if (w) w.classList.add('nx-liquid'); }, 0);
+      }
+    } catch (e) { /* fallback: blur glass */ }
     var wrap = document.createElement('div');
     wrap.className = 'nx-scroll-cue';
     var btn = document.createElement('button');
