@@ -3005,7 +3005,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   }
 })();
 
-/* NewsXphere scroll-down cue (27 Dec 2026, v5): circle with down arrow,
+/* NewsXphere scroll-down cue (27 Dec 2026, v6): circle with down arrow,
    position fixed like the Max Ai bot button — bottom centre of the screen
    (left:50%, translateX(-50%)), above the safe area, z-index below Max Ai
    (docked 10000 / chat 100000+) and centred so it never overlaps the
@@ -3017,7 +3017,10 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
    instead of staying fixed over the author card / footer. Scrolling back
    up past the anchor restores fixed. The switch happens exactly when the
    anchor centre meets the fixed button centre, so there is no visual jump.
-   Stores nothing, clears nothing. */
+   AT THE BOTTOM (Monu, 27 Dec): once docked at the anchor the arrow flips
+   UP and a click smooth-scrolls all the way back to the top; scrolling back
+   up past the anchor undocks it, the arrow points down again and clicks
+   resume +80% screen. Stores nothing, clears nothing. */
 (function () {
   function init() {
     var header = document.querySelector('.post-header');
@@ -3030,9 +3033,10 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
       '.nx-scroll-cue button:hover{background:#07332f}' +
       '.nx-scroll-cue button:focus-visible{outline:3px solid #c65a3a;outline-offset:3px}' +
-      '.nx-scroll-cue svg{width:20px;height:20px;display:block}' +
+      '.nx-scroll-cue svg{width:20px;height:20px;display:block;transition:transform .35s ease}' +
+      '.nx-scroll-cue.nx-cue-docked svg{transform:rotate(180deg)}' +
       '@keyframes nx-cue-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}' +
-      '@media (prefers-reduced-motion: reduce){.nx-scroll-cue button{animation:none}}' +
+      '@media (prefers-reduced-motion: reduce){.nx-scroll-cue button{animation:none}.nx-scroll-cue svg{transition:none}}' +
       'html[data-theme="dark"] .nx-scroll-cue button,body.dark .nx-scroll-cue button{background:#fff8ec;color:#07332f;border-color:#fff8ec}';
     document.head.appendChild(style);
     var wrap = document.createElement('div');
@@ -3043,9 +3047,12 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m5 13 7 7 7-7"/></svg>';
     wrap.appendChild(btn);
     document.body.appendChild(wrap);
+    var docked = false; /* true at the Sources/author anchor: arrow up, click = top */
     btn.addEventListener('click', function () {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+      var behavior = reduce ? 'auto' : 'smooth';
+      if (docked) window.scrollTo({ top: 0, behavior: behavior });
+      else window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: behavior });
     });
 
     /* Anchor: the gap between the sources box and the author card.
@@ -3063,7 +3070,6 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     anchor.setAttribute('aria-hidden', 'true');
     author.parentNode.insertBefore(anchor, author);
 
-    var docked = false;
     var bottomGap = 18; /* measured from the fixed button (incl. safe area) */
     var ticking = false;
 
@@ -3090,11 +3096,13 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       if (!docked && anchorViewportY <= fixedCentreY) {
         docked = true;
         wrap.style.top = Math.round(aY - 22) + 'px';
-        wrap.classList.add('nx-cue-docked');
+        wrap.classList.add('nx-cue-docked'); /* arrow flips up via CSS */
+        btn.setAttribute('aria-label', 'Scroll back to top');
       } else if (docked && anchorViewportY > fixedCentreY) {
         docked = false;
-        wrap.classList.remove('nx-cue-docked');
+        wrap.classList.remove('nx-cue-docked'); /* arrow points down again */
         wrap.style.top = '';
+        btn.setAttribute('aria-label', 'Scroll down to read more');
       } else if (docked) {
         wrap.style.top = Math.round(aY - 22) + 'px'; /* follow layout shifts */
       }
