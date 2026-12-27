@@ -3005,13 +3005,18 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   }
 })();
 
-/* NewsXphere scroll-down cue (27 Dec 2026, v4): circle with down arrow,
+/* NewsXphere scroll-down cue (27 Dec 2026, v5): circle with down arrow,
    position fixed like the Max Ai bot button — bottom centre of the screen
    (left:50%, translateX(-50%)), above the safe area, z-index below Max Ai
    (docked 10000 / chat 100000+) and centred so it never overlaps the
-   bottom-right bot. PERMANENT (Monu: "gayab na ho"): always visible on
-   article pages; every click smooth-scrolls another 80% of the screen
-   height, repeatedly. Never hides or removes itself.
+   bottom-right bot. Every click smooth-scrolls another 80% of the screen
+   height, repeatedly; it never disappears while reading. END BEHAVIOUR
+   (Monu, 27 Dec screenshot): when the button reaches the gap between the
+   "Sources and further reading" box and the author card, it switches from
+   fixed to absolute at that anchor point and scrolls away with the page,
+   instead of staying fixed over the author card / footer. Scrolling back
+   up past the anchor restores fixed. The switch happens exactly when the
+   anchor centre meets the fixed button centre, so there is no visual jump.
    Stores nothing, clears nothing. */
 (function () {
   function init() {
@@ -3020,6 +3025,8 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     var style = document.createElement('style');
     style.textContent =
       '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:900;line-height:0}' +
+      '.nx-scroll-cue.nx-cue-docked{position:absolute;bottom:auto}' +
+      '.nx-scroll-cue-anchor{height:0;margin:0;padding:0}' +
       '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
       '.nx-scroll-cue button:hover{background:#07332f}' +
       '.nx-scroll-cue button:focus-visible{outline:3px solid #c65a3a;outline-offset:3px}' +
@@ -3040,6 +3047,69 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' });
     });
+
+    /* Anchor: the gap between the sources box and the author card.
+       Insert a zero-height marker there, but compute the anchor point from
+       the two boxes' rects so margins cannot shift it. */
+    var author = document.querySelector('.post-author');
+    var sources = document.querySelector('.article-sources');
+    if (!sources) {
+      var sh = document.getElementById('sources-heading');
+      if (sh) sources = sh.closest('aside,section,div');
+    }
+    if (!author || !author.parentNode) return; /* no anchor: stay fixed (v4) */
+    var anchor = document.createElement('div');
+    anchor.className = 'nx-scroll-cue-anchor';
+    anchor.setAttribute('aria-hidden', 'true');
+    author.parentNode.insertBefore(anchor, author);
+
+    var docked = false;
+    var bottomGap = 18; /* measured from the fixed button (incl. safe area) */
+    var ticking = false;
+
+    function anchorDocY() {
+      var a = author.getBoundingClientRect();
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (sources) {
+        var s = sources.getBoundingClientRect();
+        if (s.bottom <= a.top) return y + (s.bottom + a.top) / 2;
+      }
+      return y + a.top - 27; /* half the author card's top margin */
+    }
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (!docked) {
+        var r = wrap.getBoundingClientRect();
+        if (r.height) bottomGap = Math.max(0, window.innerHeight - r.bottom);
+      }
+      var fixedCentreY = window.innerHeight - bottomGap - 22; /* 44px button */
+      var aY = anchorDocY();
+      var anchorViewportY = aY - y;
+      if (!docked && anchorViewportY <= fixedCentreY) {
+        docked = true;
+        wrap.style.top = Math.round(aY - 22) + 'px';
+        wrap.classList.add('nx-cue-docked');
+      } else if (docked && anchorViewportY > fixedCentreY) {
+        docked = false;
+        wrap.classList.remove('nx-cue-docked');
+        wrap.style.top = '';
+      } else if (docked) {
+        wrap.style.top = Math.round(aY - 22) + 'px'; /* follow layout shifts */
+      }
+    }
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(update);
+      else update();
+    }
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('orientationchange', requestUpdate);
+    window.addEventListener('load', requestUpdate);
+    update();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
