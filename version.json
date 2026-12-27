@@ -1,5 +1,5 @@
 {
-  "note": "Scroll-down circle fixed at bottom centre like Max Ai bot; click scrolls 80% screen then hides. No user data touched.",
-  "updated": "2026-12-27T12:30:00+05:30",
-  "version": "2026-12-27-09"
+  "note": "Scroll-down circle fixed at bottom centre, permanent: every click scrolls another 80% screen, never hides. No user data touched.",
+  "updated": "2026-12-27T12:35:00+05:30",
+  "version": "2026-12-27-10"
 }
