@@ -1,5 +1,5 @@
 {
-  "note": "Scroll circle z-index lowered to 90, below fixed site header (100), so docked up-arrow passes behind header; still above article content, below Max Ai. Behaviour unchanged: fixed bottom centre, click +80% screen, docks in 72px gap, flips up, click to top. No user data touched.",
-  "updated": "2026-12-27T21:30:00+05:30",
-  "version": "2026-12-27-14"
+  "note": "Scroll button redesigned as pill: 'Read more' text with chevron (no tail) below it, teal/cream; fixed bottom centre, z-index 90 below header, click +80% screen repeatedly, docks in 72px Sources/author gap flipping chevron up with 'Back to top' label, click scrolls to top. Script.js only. No user data touched.",
+  "updated": "2026-12-27T21:35:00+05:30",
+  "version": "2026-12-27-15"
 }
