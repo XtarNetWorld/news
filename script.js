@@ -3030,7 +3030,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     if (!header || document.querySelector('.nx-scroll-cue')) return;
     var style = document.createElement('style');
     style.textContent =
-      '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:900;line-height:0}' +
+      '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:90;line-height:0}' +
       '.nx-scroll-cue.nx-cue-docked{position:absolute;bottom:auto}' +
       '.nx-scroll-cue-anchor{height:72px;margin:0;padding:0}' +
       '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
