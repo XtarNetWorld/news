@@ -3021,7 +3021,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
    UP and a click smooth-scrolls all the way back to the top; scrolling back
    up past the anchor undocks it, the arrow points down again and clicks
    resume +80% screen. DOCK GAP (Monu, 27 Dec): the anchor is a 72px spacer
-   between the Sources box and author card, so the docked 44px button sits
+   between the Sources box and author card, so the docked pill button sits
    in clear space with gap above and below, touching neither. Stores
    nothing, clears nothing. */
 (function () {
@@ -3033,10 +3033,10 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:90;line-height:0}' +
       '.nx-scroll-cue.nx-cue-docked{position:absolute;bottom:auto}' +
       '.nx-scroll-cue-anchor{height:72px;margin:0;padding:0}' +
-      '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
+      '.nx-scroll-cue button{border-radius:999px;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:7px 18px 5px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.25;white-space:nowrap;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
       '.nx-scroll-cue button:hover{background:#07332f}' +
       '.nx-scroll-cue button:focus-visible{outline:3px solid #c65a3a;outline-offset:3px}' +
-      '.nx-scroll-cue svg{width:20px;height:20px;display:block;transition:transform .35s ease}' +
+      '.nx-scroll-cue svg{width:18px;height:12px;display:block;transition:transform .35s ease}' +
       '.nx-scroll-cue.nx-cue-docked svg{transform:rotate(180deg)}' +
       '@keyframes nx-cue-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}' +
       '@media (prefers-reduced-motion: reduce){.nx-scroll-cue button{animation:none}.nx-scroll-cue svg{transition:none}}' +
@@ -3047,7 +3047,8 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Scroll down to read more');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m5 13 7 7 7-7"/></svg>';
+    btn.innerHTML = '<span class="nx-cue-label">Read more</span><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 8 8 8-8"/></svg>';
+    var label = btn.querySelector('.nx-cue-label');
     wrap.appendChild(btn);
     document.body.appendChild(wrap);
     var docked = false; /* true at the Sources/author anchor: arrow up, click = top */
@@ -3094,21 +3095,24 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
         var r = wrap.getBoundingClientRect();
         if (r.height) bottomGap = Math.max(0, window.innerHeight - r.bottom);
       }
-      var fixedCentreY = window.innerHeight - bottomGap - 22; /* 44px button */
+      var halfH = (wrap.offsetHeight || 48) / 2;
+      var fixedCentreY = window.innerHeight - bottomGap - halfH;
       var aY = anchorDocY();
       var anchorViewportY = aY - y;
       if (!docked && anchorViewportY <= fixedCentreY) {
         docked = true;
-        wrap.style.top = Math.round(aY - 22) + 'px';
+        wrap.style.top = Math.round(aY - halfH) + 'px';
         wrap.classList.add('nx-cue-docked'); /* arrow flips up via CSS */
         btn.setAttribute('aria-label', 'Scroll back to top');
+        if (label) label.textContent = 'Back to top';
       } else if (docked && anchorViewportY > fixedCentreY) {
         docked = false;
         wrap.classList.remove('nx-cue-docked'); /* arrow points down again */
         wrap.style.top = '';
         btn.setAttribute('aria-label', 'Scroll down to read more');
+        if (label) label.textContent = 'Read more';
       } else if (docked) {
-        wrap.style.top = Math.round(aY - 22) + 'px'; /* follow layout shifts */
+        wrap.style.top = Math.round(aY - halfH) + 'px'; /* follow layout shifts */
       }
     }
     function requestUpdate() {
