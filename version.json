@@ -1,5 +1,5 @@
 {
-  "note": "Scroll circle fixed at bottom centre while reading, click scrolls 80% screen; at the gap between Sources and author card it docks absolute, arrow flips up, click smooth-scrolls back to top. No user data touched.",
-  "updated": "2026-12-27T12:45:00+05:30",
-  "version": "2026-12-27-12"
+  "note": "Scroll circle fixed at bottom centre while reading, click scrolls 80% screen; 72px clear gap between Sources and author card where it docks absolute, arrow flips up, click smooth-scrolls back to top. No user data touched.",
+  "updated": "2026-12-27T12:50:00+05:30",
+  "version": "2026-12-27-13"
 }
