@@ -3005,7 +3005,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   }
 })();
 
-/* NewsXphere scroll-down cue (27 Dec 2026, v6): circle with down arrow,
+/* NewsXphere scroll-down cue (27 Dec 2026, v7): circle with down arrow,
    position fixed like the Max Ai bot button — bottom centre of the screen
    (left:50%, translateX(-50%)), above the safe area, z-index below Max Ai
    (docked 10000 / chat 100000+) and centred so it never overlaps the
@@ -3020,7 +3020,10 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
    AT THE BOTTOM (Monu, 27 Dec): once docked at the anchor the arrow flips
    UP and a click smooth-scrolls all the way back to the top; scrolling back
    up past the anchor undocks it, the arrow points down again and clicks
-   resume +80% screen. Stores nothing, clears nothing. */
+   resume +80% screen. DOCK GAP (Monu, 27 Dec): the anchor is a 72px spacer
+   between the Sources box and author card, so the docked 44px button sits
+   in clear space with gap above and below, touching neither. Stores
+   nothing, clears nothing. */
 (function () {
   function init() {
     var header = document.querySelector('.post-header');
@@ -3029,7 +3032,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     style.textContent =
       '.nx-scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:900;line-height:0}' +
       '.nx-scroll-cue.nx-cue-docked{position:absolute;bottom:auto}' +
-      '.nx-scroll-cue-anchor{height:0;margin:0;padding:0}' +
+      '.nx-scroll-cue-anchor{height:72px;margin:0;padding:0}' +
       '.nx-scroll-cue button{width:44px;height:44px;border-radius:50%;border:1px solid #0b5f56;background:#0b5f56;color:#fff8ec;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(7,51,47,.25);animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
       '.nx-scroll-cue button:hover{background:#07332f}' +
       '.nx-scroll-cue button:focus-visible{outline:3px solid #c65a3a;outline-offset:3px}' +
@@ -3056,8 +3059,9 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     });
 
     /* Anchor: the gap between the sources box and the author card.
-       Insert a zero-height marker there, but compute the anchor point from
-       the two boxes' rects so margins cannot shift it. */
+       Insert a 72px spacer there so the docked 44px button has clear
+       space above and below; compute the anchor point from the two
+       boxes' rects so margins cannot shift it off centre. */
     var author = document.querySelector('.post-author');
     var sources = document.querySelector('.article-sources');
     if (!sources) {
@@ -3080,7 +3084,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
         var s = sources.getBoundingClientRect();
         if (s.bottom <= a.top) return y + (s.bottom + a.top) / 2;
       }
-      return y + a.top - 27; /* half the author card's top margin */
+      return y + a.top - 36; /* centre of the 72px spacer above author */
     }
 
     function update() {
