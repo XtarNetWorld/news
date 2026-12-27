@@ -1,5 +1,5 @@
 {
-  "note": "Scroll-down circle absolute, centred left-right, within bottom of hero area; click scrolls 80% screen. No user data touched.",
-  "updated": "2026-12-27T12:15:00+05:30",
-  "version": "2026-12-27-08"
+  "note": "Scroll-down circle fixed at bottom centre like Max Ai bot; click scrolls 80% screen then hides. No user data touched.",
+  "updated": "2026-12-27T12:30:00+05:30",
+  "version": "2026-12-27-09"
 }
