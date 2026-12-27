@@ -1,5 +1,5 @@
 {
-  "note": "Scroll-down circle fixed at bottom centre, permanent: every click scrolls another 80% screen, never hides. No user data touched.",
-  "updated": "2026-12-27T12:35:00+05:30",
-  "version": "2026-12-27-10"
+  "note": "Scroll-down circle fixed at bottom centre while reading; at the gap between Sources and author card it becomes absolute and scrolls away with the page. Every click scrolls 80% screen. No user data touched.",
+  "updated": "2026-12-27T12:40:00+05:30",
+  "version": "2026-12-27-11"
 }
