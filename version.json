@@ -1,5 +1,5 @@
 {
-  "note": "Scroll button design #5 (Monu chose): white glass pill with shadow, 'Read more' + chevron without tail below, teal text, backdrop blur; fixed bottom centre, z-index 90 below header, click +80% screen repeatedly, docks in 72px Sources/author gap flipping chevron up with 'Back to top', click scrolls to top. Dark-mode glass variant. Script.js only. No user data touched.",
-  "updated": "2026-12-27T21:45:00+05:30",
-  "version": "2026-12-27-16"
+  "note": "Read more button truly water-glassy (Monu): transparent rgba .38 background like app search bar, blur 20px saturate 1.9, glass border/highlights, wider 212px pill holding left-right, teal text, chevron below without tail; fixed bottom centre z90, click +80%, docks flipping to Back to top. Dark glass variant. Script.js only.",
+  "updated": "2026-12-27T21:52:00+05:30",
+  "version": "2026-12-27-17"
 }
