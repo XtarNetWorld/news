@@ -1,5 +1,5 @@
 {
-  "note": "14-post batch 28 Dec 2026 English (5 news, 4 education, 5 jobs; Manipur swapped for BIADA) + flips IPO/BHEL/BoB/CMAT closes-today + Daily Signal 087. Site 449 -> 463.",
-  "updated": "2026-12-28T08:56:51+05:30",
-  "version": "2026-12-28-01"
+  "note": "Dark (dim) mode colour fix: shared styles.css dim overrides for .nxv editorial content and hardcoded inline article colours; scroll button dim selector. Light mode unchanged.",
+  "updated": "2026-12-28T09:45:00+05:30",
+  "version": "2026-12-28-02"
 }
