@@ -3622,29 +3622,24 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   else init();
 })();
 
-/* Saved heart: small heart icon next to the SAVED count in the header,
-   injected from shared script.js so it appears on every page. Separate
-   element from #saved-count so count updates never wipe it. */
+/* Saved heart badge: the SAVED count sits inside a heart shape instead
+   of the old circle badge, via shared script.js on every page. */
 (function () {
   function init() {
-    var toggle = document.querySelector('#saved-toggle');
     var count = document.querySelector('#saved-count');
-    if (!toggle || toggle.querySelector('.nx-saved-heart')) return;
-    if (!document.getElementById('nx-saved-heart-style')) {
-      var style = document.createElement('style');
-      style.id = 'nx-saved-heart-style';
-      style.textContent = '#saved-toggle{display:inline-flex;align-items:center;gap:5px}'
-        + '.nx-saved-heart{display:inline-flex;align-items:center;line-height:0;color:#c65a3a}'
-        + '.nx-saved-heart svg{width:13px;height:13px;fill:currentColor;display:block}'
-        + 'html[data-theme="dim"] .nx-saved-heart,html[data-theme="dark"] .nx-saved-heart{color:#e8a183}';
-      document.head.appendChild(style);
-    }
-    var heart = document.createElement('span');
-    heart.className = 'nx-saved-heart';
-    heart.setAttribute('aria-hidden', 'true');
-    heart.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-    if (count && count.parentNode === toggle) toggle.insertBefore(heart, count);
-    else toggle.appendChild(heart);
+    if (!count || document.getElementById('nx-saved-heart-style')) return;
+    var heart = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c65a3a' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E\")";
+    var heartDim = heart.replace('%23c65a3a', '%23e8a183');
+    var style = document.createElement('style');
+    style.id = 'nx-saved-heart-style';
+    style.textContent = '#saved-toggle{display:inline-flex;align-items:center;gap:5px}'
+      + '#saved-count{display:inline-flex!important;align-items:center;justify-content:center;'
+      + 'width:27px;height:25px;min-width:27px;padding:0 0 3px!important;border:0!important;'
+      + 'border-radius:0!important;background:transparent ' + heart + ' center/contain no-repeat!important;'
+      + 'color:#fff8ec!important;font-size:11px;font-weight:700;line-height:1;text-align:center}'
+      + 'html[data-theme="dim"] #saved-count,html[data-theme="dark"] #saved-count{'
+      + 'background-image:' + heartDim + '!important;color:#2b1408!important}';
+    document.head.appendChild(style);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
