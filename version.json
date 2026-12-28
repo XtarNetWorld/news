@@ -1,5 +1,5 @@
 {
-  "note": "Dark (dim) mode Read more button: dark transparent liquid glass rgba(7,30,32,.62), cream text/chevron, reduced specular wash, dim backdrop brightness .92; size/behaviour unchanged, light mode unchanged.",
-  "updated": "2026-12-28T09:50:00+05:30",
-  "version": "2026-12-28-03"
+  "note": "Homepage pagination: 6 articles first, liquid-glass merged circle+pill Show more button loads 6 more per click from fetched data; search/topic resets to 6, hydration preserves shown count, job pair stacks kept per chunk; dim variant included.",
+  "updated": "2026-12-28T10:35:00+05:30",
+  "version": "2026-12-28-04"
 }
