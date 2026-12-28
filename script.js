@@ -2208,13 +2208,14 @@ const openWeatherPopover = (source) => {
 
 const getCurrentArticleId = () => body.dataset.articleId || document.querySelector('meta[name="newsxphere-article-id"]')?.content || '';
 
+const keywordsOf = (article) => Array.isArray(article.keywords) ? article.keywords : (article.keywords ? [String(article.keywords)] : []);
 const articleSearchText = (article) => [
     article.title,
     article.excerpt,
     article.category,
     article.section,
     article.author,
-    ...(article.keywords || [])
+    ...keywordsOf(article)
 ].join(' ').toLowerCase();
 
 const formatDate = (dateValue) => {
@@ -2759,7 +2760,7 @@ const renderRelatedArticles = () => {
     const currentId = getCurrentArticleId();
     const current = articles.find(article => article.id === currentId);
     const classOf = (a) => { const m = `${a.slug || ''} ${a.title || ''}`.toLowerCase().match(/class[- ](4|5|6|7|8|9|10|11|12)\b/); return m ? m[1] : ''; };
-    const wordsOf = (a) => new Set(`${a.title || ''} ${(a.keywords || []).join(' ')}`.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3));
+    const wordsOf = (a) => new Set(`${a.title || ''} ${keywordsOf(a).join(' ')}`.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3));
     const currentWords = current ? wordsOf(current) : new Set();
     const currentClass = current ? classOf(current) : '';
     const score = (a) => {
@@ -2783,11 +2784,14 @@ const renderRelatedArticles = () => {
         if (relatedShowMoreWrap) relatedShowMoreWrap.hidden = true;
         return;
     }
-    if (!relatedShowMoreWrap) {
-        relatedShowMoreWrap = createShowMoreButton(() => appendRelated(RELATED_PAGE_SIZE));
-        relatedGrid.after(relatedShowMoreWrap);
-    }
     appendRelated(RELATED_PAGE_SIZE);
+    if (!relatedShowMoreWrap) {
+        try {
+            relatedShowMoreWrap = createShowMoreButton(() => appendRelated(RELATED_PAGE_SIZE));
+            relatedGrid.after(relatedShowMoreWrap);
+            syncRelatedShowMoreButton();
+        } catch (error) { console.error(error); relatedShowMoreWrap = null; }
+    }
 };
 
 const savedTimeKey = key => `newsxphere-save-at-${key}`;
