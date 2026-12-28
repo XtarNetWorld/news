@@ -2448,8 +2448,8 @@ const ensureShowMoreButton = () => {
       '.nx-show-more-wrap{display:flex;justify-content:center;padding:26px 0 6px}' +
       '.nx-show-more{border:0;background:transparent;cursor:pointer;display:flex;align-items:center;font:inherit;padding:0;filter:drop-shadow(0 12px 26px rgba(20,40,45,.20))}' +
       '.nx-show-more .nx-more-circle,.nx-show-more .nx-more-pill{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 42%,rgba(255,255,255,.16) 100%),rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);color:#0a4f47;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.45),inset 1px 0 1px rgba(255,255,255,.35),inset -1px 0 1px rgba(255,255,255,.35),inset 0 8px 14px -8px rgba(255,255,255,.85),inset 0 -10px 16px -10px rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(255,255,255,.6)}' +
-      '.nx-show-more .nx-more-circle{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:-20px;z-index:2;flex:none}' +
-      '.nx-show-more .nx-more-pill{height:46px;border-radius:999px;display:flex;align-items:center;padding:0 26px 0 38px;font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap}' +
+      '.nx-show-more .nx-more-circle{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-left:-20px;z-index:2;flex:none}' +
+      '.nx-show-more .nx-more-pill{height:46px;border-radius:999px;display:flex;align-items:center;padding:0 38px 0 26px;font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap}' +
       '.nx-show-more svg{width:20px;height:13px;display:block;animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
       '.nx-show-more:hover .nx-more-circle,.nx-show-more:hover .nx-more-pill{background:linear-gradient(135deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 42%,rgba(255,255,255,.22) 100%),rgba(255,255,255,.20)}' +
       '.nx-show-more:focus-visible{outline:3px solid #c65a3a;outline-offset:4px;border-radius:999px}' +
@@ -2461,7 +2461,7 @@ const ensureShowMoreButton = () => {
     document.head.appendChild(style);
     showMoreWrap = document.createElement('div');
     showMoreWrap.className = 'nx-show-more-wrap';
-    showMoreWrap.innerHTML = '<button class="nx-show-more" type="button"><span class="nx-more-circle"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l9 8 9-8"/></svg></span><span class="nx-more-pill">Show more</span></button>';
+    showMoreWrap.innerHTML = '<button class="nx-show-more" type="button"><span class="nx-more-pill">Show more</span><span class="nx-more-circle"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l9 8 9-8"/></svg></span></button>';
     storyGrid.after(showMoreWrap);
     showMoreWrap.querySelector('button').addEventListener('click', () => appendStories(STORY_PAGE_SIZE));
     return showMoreWrap;
