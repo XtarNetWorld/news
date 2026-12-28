@@ -2374,36 +2374,65 @@ const cardForArticle = (article, index = 0) => {
     if (article.category === 'Jobs') { const job = jobById(article.id); if (job) return jobCardTemplate(job); }
     return articleCardTemplate(article, index);
 };
-// Job cards always show in pairs of two (one .nx-jobstack = 2 cards).
-const jobPairStack = pair => `<section class="nx-jobstack" aria-label="Jobs"${pair.length === 1 ? ' style="grid-template-rows:1fr"' : ''}>${pair.map(jobCardTemplate).join('')}</section>`;
+// Job cards ALWAYS show in pairs of two (one .nx-jobstack = 2 cards, never 1).
+// Pairing is global across Show more chunks and filters: if a chunk ends with
+// an unpaired job, its mate is pulled forward from the next job in the list
+// (and skipped when its own turn comes), so no single job card ever renders.
+// If the filtered list has no mate left, one is borrowed from jobdata.
+const jobPairStack = pair => `<section class="nx-jobstack" aria-label="Jobs">${pair.map(jobCardTemplate).join('')}</section>`;
+// Job-card collapse fix (28 Dec, Monu screenshot): jobs.css sets
+// `contain: size` on .nx-jobstack and styles.css then forces
+// `height: var(--nx-job-pair-height, auto); min-height: 0`, so whenever the
+// measured height variable is missing or stale (first paint, hydration
+// re-render, stacks added by Show more) the pair squeezes into thin lines
+// and its content spills over the Show more button. The stack must size
+// from its own content: no size containment, no forced height, each card
+// keeps its minimum height, and Show more always sits below with a gap.
+const jobStackFixStyle = document.createElement('style');
+jobStackFixStyle.textContent =
+    '#story-grid>.nx-jobstack{contain:none;height:auto;min-height:calc(var(--nx-job-min,182px)*2 + var(--nx-gap,14px));grid-template-rows:minmax(var(--nx-job-min,182px),1fr) minmax(var(--nx-job-min,182px),1fr)}'
+    + '#story-grid>.nx-jobstack>.nx-job{min-height:var(--nx-job-min,182px)}'
+    + '.nx-show-more-wrap{margin-top:18px;clear:both;position:relative;z-index:1}';
+document.head.appendChild(jobStackFixStyle);
+let pulledJobIds = new Set(); // mates pulled forward into an earlier chunk
+let shownJobIds = new Set();  // every job card already on screen
+const findJobMate = pending => {
+    for (let i = storyShown; i < storyItems.length; i += 1) {
+        const article = storyItems[i];
+        if (article.category !== 'Jobs' || pulledJobIds.has(article.id) || shownJobIds.has(article.id)) continue;
+        const mate = jobById(article.id);
+        if (mate && mate.id !== pending.id) { pulledJobIds.add(mate.id); return mate; }
+    }
+    const spare = jobs.find(job => job.id !== pending.id && !shownJobIds.has(job.id));
+    if (spare) return spare;
+    return jobs.find(job => job.id !== pending.id) || null; // last resort: repeat a job rather than show one alone
+};
 const cardsWithJobPairs = items => {
-    const jobItems = items.filter(article => article.category === 'Jobs' && jobById(article.id));
-    const cards = []; let pendingJob = null; let jobIndex = 0;
+    const cards = []; let pendingJob = null; let pendingAt = -1;
     items.forEach((article, index) => {
         const job = article.category === 'Jobs' ? jobById(article.id) : null;
         if (!job) { cards.push(articleCardTemplate(article, index)); return; }
-        jobIndex += 1;
-        if (pendingJob) { cards.push(jobPairStack([pendingJob, job])); pendingJob = null; }
-        else if (jobIndex === jobItems.length) cards.push(jobPairStack([job])); // odd last job stays in place
-        else pendingJob = job;
+        shownJobIds.add(job.id);
+        if (pendingJob) { cards[pendingAt] = jobPairStack([pendingJob, job]); pendingJob = null; pendingAt = -1; }
+        else { pendingJob = job; pendingAt = cards.length; cards.push(''); }
     });
-    if (pendingJob) cards.push(jobPairStack([pendingJob])); // chunk boundary: never drop a job
+    if (pendingJob) {
+        const mate = findJobMate(pendingJob);
+        if (mate) shownJobIds.add(mate.id);
+        cards[pendingAt] = mate ? jobPairStack([pendingJob, mate]) : jobPairStack([pendingJob, pendingJob]);
+    }
     return cards;
 };
 const syncJobStackHeight = () => {
-    if (!storyGrid || body.classList.contains('results-page')) return;
-    const stack = storyGrid.querySelector('.nx-jobstack');
-    const references = [...storyGrid.querySelectorAll('.story-card')];
-    if (!stack || !references.length) return;
-    references.forEach(reference => reference.style.removeProperty('min-height'));
-    stack.style.removeProperty('--nx-job-pair-height');
-    stack.style.removeProperty('height');
-    const articleHeight = Math.max(...references.map(reference => reference.getBoundingClientRect().height));
-    const jobPairHeight = stack.scrollHeight;
-    const height = Math.ceil(Math.max(articleHeight, jobPairHeight));
-    if (height > 0) {
-        stack.style.setProperty('--nx-job-pair-height', `${height}px`);
-    }
+    // No measured-height variable any more (see collapse fix above): the
+    // stack sizes from its content and grid stretch matches the row.
+    // Just clear any stale inline height left by an older cached script,
+    // on every stack — not only the first.
+    if (!storyGrid) return;
+    storyGrid.querySelectorAll('.nx-jobstack').forEach(stack => {
+        stack.style.removeProperty('--nx-job-pair-height');
+        stack.style.removeProperty('height');
+    });
 };
 let jobStackResizeTimer;
 const scheduleJobStackHeight = () => { clearTimeout(jobStackResizeTimer); jobStackResizeTimer = setTimeout(() => requestAnimationFrame(syncJobStackHeight), 80); };
@@ -2628,16 +2657,20 @@ void main(){
 const syncShowMoreButton = () => {
     const wrap = ensureShowMoreButton();
     if (!wrap) return;
-    const remaining = storyItems.length - storyShown;
+    const remaining = storyItems.slice(storyShown).filter(article => !pulledJobIds.has(article.id)).length;
     wrap.hidden = remaining <= 0;
     wrap.querySelector('button').setAttribute('aria-label', `Show more articles, ${remaining} remaining`);
 };
 const appendStories = (count) => {
-    const next = storyItems.slice(storyShown, storyShown + count);
+    const next = [];
+    while (next.length < count && storyShown < storyItems.length) {
+        const article = storyItems[storyShown];
+        storyShown += 1;
+        if (!pulledJobIds.has(article.id)) next.push(article); // already shown as a pair mate
+    }
     if (next.length) {
-        // Job cards show pair by pair inside each chunk — homepage, Jobs filter and search alike.
+        // Job cards always in pairs of two — across chunks, filters and search alike.
         storyGrid.insertAdjacentHTML('beforeend', cardsWithJobPairs(next).join(''));
-        storyShown += next.length;
         syncSaveButtons();
         syncJobSaveButtons();
         scheduleJobStackHeight();
@@ -2650,6 +2683,8 @@ const renderStoryGrid = (items, preserveShown = false) => {
     const target = preserveShown ? Math.max(STORY_PAGE_SIZE, storyShown) : STORY_PAGE_SIZE;
     storyItems = items;
     storyShown = 0;
+    pulledJobIds = new Set();
+    shownJobIds = new Set();
     storyGrid.innerHTML = '';
     appendStories(target);
 };
