@@ -1,5 +1,5 @@
 {
-  "note": "Homepage pagination: 6 articles first, liquid-glass merged circle+pill Show more button loads 6 more per click from fetched data; search/topic resets to 6, hydration preserves shown count, job pair stacks kept per chunk; dim variant included.",
-  "updated": "2026-12-28T10:35:00+05:30",
-  "version": "2026-12-28-04"
+  "note": "Show more button swapped: Show more text in left pill, merged liquid-glass circle on right with down chevron without tail; 6+6 pagination unchanged, dim variant included.",
+  "updated": "2026-12-28T10:42:00+05:30",
+  "version": "2026-12-28-05"
 }
