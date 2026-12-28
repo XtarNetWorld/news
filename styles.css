@@ -5143,3 +5143,41 @@ body.bot-chat-open .bot-dock-layer, body.bot-chat-open .hero-orbit.ai-docked { p
 /* No copy/selection on long-press in the custom keyboard. */
 .maxai-keyboard-panel, .maxai-key { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .maxai-key { touch-action: none; }
+
+/* Dark (dim) mode fix, 28 Dec 2026: new editorial content (.nxv) shipped
+   html[data-theme="dark"] overrides, but the site theme is "dim", so dark
+   teal text sat on the dark background. These shared overrides cover .nxv
+   plus older pages' hardcoded inline colours. Light (paper) mode untouched. */
+[data-theme="dim"] .nxv { color: #edf2e9; }
+[data-theme="dim"] .nxv h2 { color: #edf2e9; border-top-color: rgba(237,242,233,.55); }
+[data-theme="dim"] .nxv h3, [data-theme="dim"] .nxv b, [data-theme="dim"] .nxv strong { color: #f4f7ef; }
+[data-theme="dim"] .nxv .kicker { color: #ed9a79; }
+[data-theme="dim"] .nxv .key { border-left-color: #96d0bf; }
+[data-theme="dim"] .nxv .key b { color: #96d0bf; }
+[data-theme="dim"] .nxv th { color: #a4b5ad; border-bottom-color: rgba(237,242,233,.55); }
+[data-theme="dim"] .nxv td { color: #edf2e9; border-bottom-color: rgba(237,242,233,.18); }
+[data-theme="dim"] .nxv .note { color: #b9c4c0; border-top-color: rgba(237,242,233,.18); }
+[data-theme="dim"] .nxv .next { background: rgba(150,208,191,.10); }
+[data-theme="dim"] .nxv a { color: #96d0bf; }
+/* Older/newer article bodies with hardcoded inline light-mode colours */
+[data-theme="dim"] .post-copy [style*="color:#123a3a"],
+[data-theme="dim"] .post-copy [style*="color: #123a3a"] { color: #edf2e9 !important; }
+[data-theme="dim"] .post-copy [style*="color:#0b5f56"],
+[data-theme="dim"] .post-copy [style*="color: #0b5f56"],
+[data-theme="dim"] .post-copy [style*="color:#00695c"] { color: #96d0bf !important; }
+[data-theme="dim"] .post-copy [style*="background:#fff"],
+[data-theme="dim"] .post-copy [style*="background: #fff"],
+[data-theme="dim"] .post-copy [style*="background:#eceff1"],
+[data-theme="dim"] .post-copy [style*="background:#eef"],
+[data-theme="dim"] .post-copy [style*="background:#e8f"],
+[data-theme="dim"] .post-copy [style*="background:#e0f"],
+[data-theme="dim"] .post-copy [style*="background:#e3f"],
+[data-theme="dim"] .post-copy [style*="background:#fdf"],
+[data-theme="dim"] .post-copy [style*="background:#fce4ec"],
+[data-theme="dim"] .post-copy [style*="background:#ede7f6"],
+[data-theme="dim"] .post-copy [style*="background:#f3e5f5"],
+[data-theme="dim"] .post-copy [style*="background:#f7fbfa"] { background: #1d302f !important; }
+[data-theme="dim"] .post-copy [style*="border:1px solid #ddd"],
+[data-theme="dim"] .post-copy [style*="border:1px solid #bbb"],
+[data-theme="dim"] .post-copy [style*="border-bottom:1px solid #ddd"],
+[data-theme="dim"] .post-copy [style*="border-color:#ddd"] { border-color: rgba(237,242,233,.25) !important; }
