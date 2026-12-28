@@ -1106,7 +1106,7 @@ body.search-dropdown-open .search-bar {
     }
     .search-sheet {
         width: 100%;
-        max-height: min(72dvh, 560px);
+        max-height: min(52dvh, 440px);
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
