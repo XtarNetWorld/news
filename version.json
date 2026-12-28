@@ -1,5 +1,1 @@
-{
-  "note": "Show more button: Monu WebGL liquid glass (SDF outline, refraction, press ripple, hover light), transparent outside, 236px, animates only when visible, SVG blob fallback without WebGL2; 6+6 pagination unchanged.",
-  "updated": "2026-12-28T11:35:00+05:30",
-  "version": "2026-12-28-07"
-}
+{"note":"Job card collapse fix: job pair stack sizes from content (no contain:size, no forced measured height), each job card keeps min height, Show more below with gap. Includes jobs-always-in-pairs fix. 6+6 pagination and WebGL Show more unchanged.","updated":"2026-12-28T12:30:00+05:30","version":"2026-12-28-09"}
