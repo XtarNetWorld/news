@@ -3634,9 +3634,9 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     style.id = 'nx-saved-heart-style';
     style.textContent = '#saved-toggle{display:inline-flex;align-items:center;gap:5px}'
       + '#saved-count{display:inline-flex!important;align-items:center;justify-content:center;'
-      + 'width:27px;height:25px;min-width:27px;padding:0 0 3px!important;border:0!important;'
+      + 'width:18px;height:17px;min-width:18px;padding:0 0 2px!important;border:0!important;'
       + 'border-radius:0!important;background:transparent ' + heart + ' center/contain no-repeat!important;'
-      + 'color:#fff8ec!important;font-size:11px;font-weight:700;line-height:1;text-align:center}'
+      + 'color:#fff8ec!important;font-size:9px;font-weight:700;line-height:1;text-align:center}'
       + 'html[data-theme="dim"] #saved-count,html[data-theme="dark"] #saved-count{'
       + 'background-image:' + heartDim + '!important;color:#2b1408!important}';
     document.head.appendChild(style);
