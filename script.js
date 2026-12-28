@@ -3496,3 +3496,97 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* NewsXphere author note: a different heartfelt line on every page.
+   Deterministic by category + article date + slug, so each page keeps
+   its own note while no two neighbouring pages read the same. */
+(function () {
+  var NOTES = {
+    education: [
+      ['For the student reading this at midnight', 'Marks will come and go. The habit of understanding one thing properly, every single day, stays with you for life. That is what we are building here, together.'],
+      ['You are not behind', 'Every topper you admire once stared at a page that made no sense. Keep going — clarity is closer than it feels tonight.'],
+      ['A small promise to every student', 'No copied answers, no shortcuts dressed as help. Only honest practice, explained slowly, until it clicks. Your effort deserves that respect.'],
+      ['Dear future you', 'One day this chapter will feel easy, and you will smile at how hard it once looked. We will be here for every chapter until then.']
+    ],
+    jobs: [
+      ['For the one refreshing the results page', 'Waiting is the hardest part of any application. While you wait, we keep checking the official word — so the next update reaches you first, not last.'],
+      ['Your name belongs on a merit list', 'Behind every vacancy notice is a family hoping. We read the fine print carefully, because one missed date should never cost you a dream.'],
+      ['Apply with a calm heart', 'Deadlines are loud; preparation is quiet. We handle the dates and documents, you handle the belief.'],
+      ['This is more than a job post', 'It is someone\u2019s first salary, someone\u2019s parents sleeping peacefully. That is why every detail here is checked twice.']
+    ],
+    business: [
+      ['Money moves fast. Trust should move faster.', 'Behind every number is a household deciding what it can afford. We report the figure and the feeling — never the hype.'],
+      ['For the small investor with big hopes', 'You do not need louder advice; you need clearer facts. That is the only market tip we will ever sell you: the truth, plainly.'],
+      ['A note from the desk', 'Markets reward patience and punish panic. We would rather be a minute late and right than first and sorry.'],
+      ['Your savings are someone\u2019s whole story', 'So we treat every rate, every allotment, every deadline like it matters — because to somebody reading this, it truly does.']
+    ],
+    tech: [
+      ['The future should not feel like a foreign language', 'New tools arrive every week, but understanding should arrive with them. We translate the future into words anyone can hold.'],
+      ['Built by a person, for people', 'NewsXphere itself is built line by line, late at night, by one founder who believes technology should serve curiosity — not fear.'],
+      ['Curiosity is the real upgrade', 'Gadgets age in a year. The habit of asking \u201chow does this work?\u201d compounds forever. Stay curious with us.'],
+      ['No jargon was harmed here', 'If a launch cannot be explained to a bright fifteen-year-old, it has not been explained yet. That is our rule, every single day.']
+    ],
+    startups: [
+      ['For the founder nobody is clapping for yet', 'Every big company was once one person, one laptop, and a stubborn idea. We write for that person — because we are that person.'],
+      ['Dreams need data too', 'Passion starts the journey; honest numbers keep it alive. We bring both, without the sugar-coating.'],
+      ['Small team, loud heart', 'NewsXphere is independent and founder-built. When we cover builders, we are covering our own tribe.'],
+      ['Your idea deserves a fair hearing', 'Not every startup will win, but every honest attempt teaches something. We tell those stories with respect.']
+    ],
+    world: [
+      ['Far away, but never far from human', 'A headline from another continent is still somebody\u2019s home, somebody\u2019s morning. We remember that before we publish a word.'],
+      ['The world is noisy. We look for the signal.', 'Between rumour and report there is a quiet place called verification. That is where NewsXphere lives.'],
+      ['Read slowly, judge gently', 'Events move faster than understanding. Our job is to close that gap — calmly, honestly, every day.'],
+      ['One planet, many mornings', 'While you read this, someone elsewhere is waking to the same story from the other side. We try to honour both.']
+    ],
+    culture: [
+      ['Stories are how a society remembers itself', 'A film, a song, a festival — these are not distractions from the news. They are the reason the news matters.'],
+      ['For the ones who feel things deeply', 'Culture is where a country keeps its heart. We cover it with the same care as any headline.'],
+      ['Joy is also information', 'Not every update must be heavy. Sometimes the most important signal is a reason to smile.'],
+      ['Art first, noise later', 'We would rather help you discover one beautiful thing than shout about ten forgettable ones.']
+    ],
+    default: [
+      ['Thank you for trusting a small, independent desk', 'NewsXphere has no big newsroom behind it — just a promise: check first, publish second, respect your time always.'],
+      ['You came for information. Stay for the calm.', 'The internet shouts. We would rather whisper the truth clearly than scream a guess loudly.'],
+      ['A reader is not traffic', 'You are a person who gave us a few minutes of your life. We work every day to deserve the next few.'],
+      ['Find the signal inside the noise', 'That line is not a slogan here; it is the whole job. If this page helped you see clearly, it did its work.']
+    ]
+  };
+  function init() {
+    var card = document.querySelector('.post-author');
+    if (!card || card.querySelector('.nx-author-note')) return;
+    var parts = location.pathname.split('/').filter(Boolean);
+    var category = (parts[0] || '').toLowerCase();
+    var notes = NOTES[category] || NOTES.default;
+    var meta = document.querySelector('meta[property="article:published_time"]');
+    var seedText = location.pathname + '|' + (meta ? meta.getAttribute('content') : '');
+    var hash = 0;
+    for (var i = 0; i < seedText.length; i++) hash = ((hash << 5) - hash + seedText.charCodeAt(i)) | 0;
+    var note = notes[Math.abs(hash) % notes.length];
+    var p = card.querySelector('p');
+    if (!p) return;
+    if (!document.getElementById('nx-author-note-style')) {
+      var style = document.createElement('style');
+      style.id = 'nx-author-note-style';
+      style.textContent = '.nx-author-kicker{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c65a3a;font-weight:700;margin-bottom:8px}'
+        + '.nx-author-note{display:block;font-size:17px;line-height:1.65;color:#23403d}'
+        + '.nx-author-sign{display:block;margin-top:12px;font-size:13px;color:#5b6f6b}'
+        + 'html[data-theme="dim"] .nx-author-note,html[data-theme="dark"] .nx-author-note{color:#edf2e9}'
+        + 'html[data-theme="dim"] .nx-author-sign,html[data-theme="dark"] .nx-author-sign{color:#b9c8c2}'
+        + 'html[data-theme="dim"] .nx-author-kicker,html[data-theme="dark"] .nx-author-kicker{color:#e8a183}';
+      document.head.appendChild(style);
+    }
+    p.innerHTML = '';
+    var kicker = document.createElement('span');
+    kicker.className = 'nx-author-kicker';
+    kicker.textContent = note[0];
+    var body = document.createElement('span');
+    body.className = 'nx-author-note';
+    body.textContent = note[1];
+    var sign = document.createElement('span');
+    sign.className = 'nx-author-sign';
+    sign.textContent = '\u2014 Monu Sharma, founder of NewsXphere. Independent, reader-first, here every day.';
+    p.appendChild(kicker); p.appendChild(body); p.appendChild(sign);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
