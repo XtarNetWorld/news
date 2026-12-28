@@ -1,1 +1,5 @@
-{"note":"Related cards empty fix: 6 articles have keywords as string not array, wordsOf join threw and blanked More from NewsXphere grid. keywordsOf normalizes; cards render before guarded Show More creation.","updated":"2026-12-28T13:00:00+05:30","version":"2026-12-28-11"}
+{
+  "note": "Author card redesigned: rotating heartfelt note per page by category+date+slug (education/jobs/business/tech/startups/world/culture), Monu Sharma name/MS kept, dim readable. No fake claims.",
+  "updated": "2026-12-28T13:15:00+05:30",
+  "version": "2026-12-28-12"
+}
