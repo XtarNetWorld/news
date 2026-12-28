@@ -3621,3 +3621,31 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Saved heart: small heart icon next to the SAVED count in the header,
+   injected from shared script.js so it appears on every page. Separate
+   element from #saved-count so count updates never wipe it. */
+(function () {
+  function init() {
+    var toggle = document.querySelector('#saved-toggle');
+    var count = document.querySelector('#saved-count');
+    if (!toggle || toggle.querySelector('.nx-saved-heart')) return;
+    if (!document.getElementById('nx-saved-heart-style')) {
+      var style = document.createElement('style');
+      style.id = 'nx-saved-heart-style';
+      style.textContent = '#saved-toggle{display:inline-flex;align-items:center;gap:5px}'
+        + '.nx-saved-heart{display:inline-flex;align-items:center;line-height:0;color:#c65a3a}'
+        + '.nx-saved-heart svg{width:13px;height:13px;fill:currentColor;display:block}'
+        + 'html[data-theme="dim"] .nx-saved-heart,html[data-theme="dark"] .nx-saved-heart{color:#e8a183}';
+      document.head.appendChild(style);
+    }
+    var heart = document.createElement('span');
+    heart.className = 'nx-saved-heart';
+    heart.setAttribute('aria-hidden', 'true');
+    heart.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    if (count && count.parentNode === toggle) toggle.insertBefore(heart, count);
+    else toggle.appendChild(heart);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
