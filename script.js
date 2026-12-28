@@ -2424,6 +2424,36 @@ const cardsWithJobPairs = items => {
     }
     return cards;
 };
+// Job spacing (Monu, 28 Dec): never many jobs together on the homepage.
+// The feed is reordered before chunking so job cards appear one pair at a
+// time with a gap of 2-3 article cards between pairs: 3 articles, job
+// pair, 3 articles, job pair... Order within articles and within jobs is
+// preserved (newest first). Because the whole list is interleaved up
+// front, the spacing holds across Show more 6-chunks and filter resets.
+// Jobs-only lists (Jobs filter) have no articles to gap with, so they
+// stay as consecutive pairs. If a search leaves too few articles for a
+// 2-card gap, articles are spread as evenly as possible instead of
+// clustering all the jobs at the end. Nothing is dropped or duplicated.
+const interleaveJobPairs = items => {
+    const isJob = article => article.category === 'Jobs' && jobById(article.id);
+    const jobItems = items.filter(isJob);
+    const articleItems = items.filter(article => !isJob(article));
+    if (!jobItems.length || !articleItems.length) return items;
+    const pairs = Math.ceil(jobItems.length / 2);
+    const baseGap = Math.min(3, Math.floor(articleItems.length / pairs));
+    let extra = baseGap >= 3 ? 0 : articleItems.length - baseGap * pairs;
+    const out = [];
+    let a = 0; let j = 0;
+    for (let pair = 0; pair < pairs; pair += 1) {
+        let gap = baseGap;
+        if (extra > 0 && gap < 3) { gap += 1; extra -= 1; }
+        while (gap > 0 && a < articleItems.length) { out.push(articleItems[a]); a += 1; gap -= 1; }
+        for (let n = 0; n < 2 && j < jobItems.length; n += 1) { out.push(jobItems[j]); j += 1; }
+    }
+    while (a < articleItems.length) { out.push(articleItems[a]); a += 1; }
+    while (j < jobItems.length) { out.push(jobItems[j]); j += 1; }
+    return out;
+};
 const syncJobStackHeight = () => {
     // No measured-height variable any more (see collapse fix above): the
     // stack sizes from its content and grid stretch matches the row.
@@ -2689,7 +2719,7 @@ const renderStoryGrid = (items, preserveShown = false) => {
     if (!storyGrid) return;
     storyGrid.dataset.ready = 'true';
     const target = preserveShown ? Math.max(STORY_PAGE_SIZE, storyShown) : STORY_PAGE_SIZE;
-    storyItems = items;
+    storyItems = interleaveJobPairs(items);
     storyShown = 0;
     pulledJobIds = new Set();
     shownJobIds = new Set();
@@ -2775,6 +2805,7 @@ const renderRelatedArticles = () => {
         .map(article => ({ article, s: score(article) }))
         .sort((x, y) => y.s - x.s)
         .map(x => x.article);
+    relatedItems = interleaveJobPairs(relatedItems);
     relatedShown = 0;
     relatedPulledJobIds = new Set();
     relatedShownJobIds = new Set();
