@@ -9,6 +9,19 @@ const jobDataUrl = '/jobdata.json';
 
 const storyGrid = document.querySelector('#story-grid');
 const relatedGrid = document.querySelector('#related-story-grid');
+// Job-card styles live in /jobs.css, which only the homepage links in its
+// HTML. Article pages render the same job cards in the related grid, so
+// without this they showed as raw text with a huge unstyled badge SVG
+// (Monu screenshot, 28 Dec). Load the shared stylesheet from here on any
+// page that can render job cards; inserted before the data fetch below,
+// so it is in place by the time cards render. No-op where the page
+// already links it (homepage).
+if ((storyGrid || relatedGrid) && !document.querySelector('link[href*="jobs.css"]')) {
+    const jobsCss = document.createElement('link');
+    jobsCss.rel = 'stylesheet';
+    jobsCss.href = '/jobs.css';
+    document.head.appendChild(jobsCss);
+}
 const topics = [...document.querySelectorAll('.topic')].filter(el => el.tagName === 'BUTTON');
 const searchPanel = document.querySelector('#search-panel');
 const search = document.querySelector('#site-search');
@@ -2393,7 +2406,18 @@ const jobStackFixStyle = document.createElement('style');
 jobStackFixStyle.textContent =
     '#story-grid>.nx-jobstack,#related-story-grid>.nx-jobstack{contain:none;height:auto;min-height:calc(var(--nx-job-min,182px)*2 + var(--nx-gap,14px));grid-template-rows:minmax(var(--nx-job-min,182px),1fr) minmax(var(--nx-job-min,182px),1fr)}'
     + '#story-grid>.nx-jobstack>.nx-job,#related-story-grid>.nx-jobstack>.nx-job{min-height:var(--nx-job-min,182px)}'
-    + '.nx-show-more-wrap{margin-top:18px;clear:both;position:relative;z-index:1}';
+    + '.nx-show-more-wrap{margin-top:18px;clear:both;position:relative;z-index:1}'
+    // jobs.css compact footer sizing is scoped to #story-grid only; mirror
+    // it for the related grid so article-page job cards match homepage size.
+    + '#related-story-grid>.nx-jobstack .nx-job__pay{font-size:14px}'
+    + '#related-story-grid>.nx-jobstack .nx-job__pay small{font-size:10px}'
+    + '#related-story-grid>.nx-jobstack .nx-job__deadline{font-size:10px}'
+    + '#related-story-grid>.nx-jobstack .nx-job__send{width:30px;height:30px}'
+    + '#related-story-grid>.nx-jobstack .nx-job__apply{height:30px;padding-left:13px;font-size:12px}'
+    + '#related-story-grid>.nx-jobstack .nx-job__apply i{width:21px;height:21px}'
+    + '#related-story-grid>.nx-jobstack .nx-job__pitch{font-size:11.5px;line-height:1.4}'
+    + '#related-story-grid>.nx-jobstack .nx-job__tags{gap:6px}'
+    + '#related-story-grid>.nx-jobstack .nx-job__tags span{padding:4px 7px;font-size:10px}';
 document.head.appendChild(jobStackFixStyle);
 let pulledJobIds = new Set(); // mates pulled forward into an earlier chunk
 let shownJobIds = new Set();  // every job card already on screen
