@@ -1,1 +1,1 @@
-{"note":"Related article cards at article bottom: same category/topic first, first 6, WebGL liquid-glass Show More loads 6 more related per click, job cards always in pairs, dark dim readable, no overlap. Homepage 6+6 unchanged.","updated":"2026-12-28T12:40:00+05:30","version":"2026-12-28-10"}
+{"note":"Related cards empty fix: 6 articles have keywords as string not array, wordsOf join threw and blanked More from NewsXphere grid. keywordsOf normalizes; cards render before guarded Show More creation.","updated":"2026-12-28T13:00:00+05:30","version":"2026-12-28-11"}
