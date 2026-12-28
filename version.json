@@ -1,5 +1,1 @@
-{
-  "note": "Author card redesigned: rotating heartfelt note per page by category+date+slug (education/jobs/business/tech/startups/world/culture), Monu Sharma name/MS kept, dim readable. No fake claims.",
-  "updated": "2026-12-28T13:15:00+05:30",
-  "version": "2026-12-28-12"
-}
+{"note":"Job spacing: homepage and related feeds interleaved before chunking - one job pair at a time with 3 article cards between pairs (2-3 gap), across Show more chunks; Jobs filter stays consecutive pairs; nothing dropped or duplicated.","updated":"2026-12-28T13:20:00+05:30","version":"2026-12-28-13"}
