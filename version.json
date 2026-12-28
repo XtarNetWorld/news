@@ -1,5 +1,5 @@
 {
-  "note": "Show more button swapped: Show more text in left pill, merged liquid-glass circle on right with down chevron without tail; 6+6 pagination unchanged, dim variant included.",
-  "updated": "2026-12-28T10:42:00+05:30",
-  "version": "2026-12-28-05"
+  "note": "Show more button single metaball blob: pill left, circle right, concave waist, SVG glass gradients/specular/rim, backdrop blur clipped to blob; 6+6 pagination unchanged, dim variant.",
+  "updated": "2026-12-28T10:50:00+05:30",
+  "version": "2026-12-28-06"
 }
