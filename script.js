@@ -2390,8 +2390,8 @@ const jobPairStack = pair => `<section class="nx-jobstack" aria-label="Jobs">${p
 // keeps its minimum height, and Show more always sits below with a gap.
 const jobStackFixStyle = document.createElement('style');
 jobStackFixStyle.textContent =
-    '#story-grid>.nx-jobstack{contain:none;height:auto;min-height:calc(var(--nx-job-min,182px)*2 + var(--nx-gap,14px));grid-template-rows:minmax(var(--nx-job-min,182px),1fr) minmax(var(--nx-job-min,182px),1fr)}'
-    + '#story-grid>.nx-jobstack>.nx-job{min-height:var(--nx-job-min,182px)}'
+    '#story-grid>.nx-jobstack,#related-story-grid>.nx-jobstack{contain:none;height:auto;min-height:calc(var(--nx-job-min,182px)*2 + var(--nx-gap,14px));grid-template-rows:minmax(var(--nx-job-min,182px),1fr) minmax(var(--nx-job-min,182px),1fr)}'
+    + '#story-grid>.nx-jobstack>.nx-job,#related-story-grid>.nx-jobstack>.nx-job{min-height:var(--nx-job-min,182px)}'
     + '.nx-show-more-wrap{margin-top:18px;clear:both;position:relative;z-index:1}';
 document.head.appendChild(jobStackFixStyle);
 let pulledJobIds = new Set(); // mates pulled forward into an earlier chunk
@@ -2428,8 +2428,7 @@ const syncJobStackHeight = () => {
     // stack sizes from its content and grid stretch matches the row.
     // Just clear any stale inline height left by an older cached script,
     // on every stack — not only the first.
-    if (!storyGrid) return;
-    storyGrid.querySelectorAll('.nx-jobstack').forEach(stack => {
+    document.querySelectorAll('#story-grid .nx-jobstack, #related-story-grid .nx-jobstack').forEach(stack => {
         stack.style.removeProperty('--nx-job-pair-height');
         stack.style.removeProperty('height');
     });
@@ -2470,8 +2469,10 @@ const STORY_PAGE_SIZE = 6;
 let storyItems = [];
 let storyShown = 0;
 let showMoreWrap = null;
-const ensureShowMoreButton = () => {
-    if (showMoreWrap || !storyGrid) return showMoreWrap;
+let liquidGlassStyleInjected = false;
+const createShowMoreButton = (onClick) => {
+    if (!liquidGlassStyleInjected) {
+    liquidGlassStyleInjected = true;
     const style = document.createElement('style');
     style.textContent = ".nx-show-more-wrap{display:flex;justify-content:center;padding:26px 0 6px}.nx-show-more{position:relative;width:210px;height:64px;border:0;background:transparent;cursor:pointer;font:inherit;padding:0;color:#0a4f47;filter:drop-shadow(0 14px 28px rgba(20,40,45,.22)) drop-shadow(0 2px 6px rgba(20,40,45,.14))}.nx-show-more .nx-blob-glass{position:absolute;inset:0;clip-path:path('M34 8 H112 C128 8 132 18 144 15 C154 12.5 158 4 176 2 A30 30 0 0 1 176 62 C158 60 154 51.5 144 49 C132 46 128 56 112 56 H34 A24 24 0 0 0 34 8 Z');background:linear-gradient(135deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.05) 42%,rgba(255,255,255,.15) 100%),rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);backdrop-filter:blur(18px) saturate(1.8) brightness(1.08)}.nx-show-more .nx-blob-svg{position:absolute;inset:0;width:210px;height:64px;pointer-events:none}.nx-show-more .nx-blob-label{position:absolute;left:0;top:0;width:132px;height:64px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.6)}.nx-show-more .nx-blob-arrow{position:absolute;left:146px;top:2px;width:60px;height:60px;display:flex;align-items:center;justify-content:center}.nx-show-more .nx-blob-arrow svg{width:20px;height:13px;display:block;animation:nx-cue-bounce 1.8s ease-in-out infinite}.nx-show-more:hover .nx-blob-glass{background:linear-gradient(135deg,rgba(255,255,255,.40) 0%,rgba(255,255,255,.09) 42%,rgba(255,255,255,.22) 100%),rgba(255,255,255,.18)}.nx-show-more:focus-visible{outline:3px solid #c65a3a;outline-offset:4px;border-radius:999px}.nx-show-more .nx-stop-a{stop-color:#fff;stop-opacity:.42}.nx-show-more .nx-stop-b{stop-color:#fff;stop-opacity:.05}.nx-show-more .nx-stop-c{stop-color:#fff;stop-opacity:.20}.nx-show-more .nx-rim-a{stop-color:#fff;stop-opacity:.95}.nx-show-more .nx-rim-b{stop-color:#fff;stop-opacity:.28}.nx-show-more .nx-rim-c{stop-color:#fff;stop-opacity:.65}html[data-theme=\"dim\"] .nx-show-more,html[data-theme=\"dark\"] .nx-show-more{color:#fff8ec;filter:drop-shadow(0 14px 28px rgba(0,0,0,.5))}html[data-theme=\"dim\"] .nx-show-more .nx-blob-glass,html[data-theme=\"dark\"] .nx-show-more .nx-blob-glass{background:linear-gradient(135deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.02) 42%,rgba(255,255,255,.07) 100%),rgba(7,30,32,.60);-webkit-backdrop-filter:blur(18px) saturate(1.5) brightness(.92);backdrop-filter:blur(18px) saturate(1.5) brightness(.92)}html[data-theme=\"dim\"] .nx-show-more .nx-blob-label,html[data-theme=\"dark\"] .nx-show-more .nx-blob-label{text-shadow:0 1px 3px rgba(0,0,0,.65)}html[data-theme=\"dim\"] .nx-show-more .nx-stop-a,html[data-theme=\"dark\"] .nx-show-more .nx-stop-a{stop-opacity:.18}html[data-theme=\"dim\"] .nx-show-more .nx-rim-a,html[data-theme=\"dark\"] .nx-show-more .nx-rim-a{stop-opacity:.6}@media (prefers-reduced-motion: reduce){.nx-show-more .nx-blob-arrow svg{animation:none}}"
       + ".nx-lg-wrap{display:flex;justify-content:center;padding:20px 0 6px}"
@@ -2487,33 +2488,39 @@ const ensureShowMoreButton = () => {
       + "html[data-theme=\"dim\"] .nx-lg .nx-lg-label .nx-lg-arrow,html[data-theme=\"dark\"] .nx-lg .nx-lg-label .nx-lg-arrow{stroke:#fff8ec}"
       + "@media (prefers-reduced-motion: reduce){.nx-lg .nx-lg-label .nx-lg-arrow{animation:none}}";
     document.head.appendChild(style);
-    showMoreWrap = document.createElement('div');
-    showMoreWrap.className = 'nx-show-more-wrap nx-lg-wrap';
-    showMoreWrap.innerHTML = "<button class=\"nx-lg\" type=\"button\" aria-label=\"Show more\">"
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'nx-show-more-wrap nx-lg-wrap';
+    wrap.innerHTML = "<button class=\"nx-lg\" type=\"button\" aria-label=\"Show more\">"
       + "<canvas aria-hidden=\"true\"></canvas>"
       + "<svg class=\"nx-lg-label\" viewBox=\"0 0 550 185\" aria-hidden=\"true\"><g class=\"nx-lg-g\" style=\"transform-origin:275px 95px\">"
       + "<path class=\"nx-lg-arrow\" d=\"M127 89L141 103L155 89\" fill=\"none\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
       + "<path class=\"nx-lg-arrow\" style=\"animation-delay:-.75s\" d=\"M127 89L141 103L155 89\" fill=\"none\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
       + "<text x=\"341\" y=\"95\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"36\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\" font-weight=\"600\">Show More</text>"
       + "</g></svg></button>";
+    const btn = wrap.querySelector('button');
+    btn.addEventListener('click', onClick);
+    initLiquidGlass(btn, wrap, onClick);
+    return wrap;
+};
+const ensureShowMoreButton = () => {
+    if (showMoreWrap || !storyGrid) return showMoreWrap;
+    showMoreWrap = createShowMoreButton(() => appendStories(STORY_PAGE_SIZE));
     storyGrid.after(showMoreWrap);
-    const btn = showMoreWrap.querySelector('button');
-    btn.addEventListener('click', () => appendStories(STORY_PAGE_SIZE));
-    initLiquidGlass(btn, showMoreWrap);
     return showMoreWrap;
 };
 /* Monu's WebGL liquid-glass button (28 Dec): SDF outline + refraction shader,
    press squeeze/ripple, hover light. Outside the glass is fully transparent
    so the site background shows through (no studio backdrop/grid). Animates
    only while visible; falls back to the SVG blob button without WebGL2. */
-const initLiquidGlass = (btn, wrap) => {
+const initLiquidGlass = (btn, wrap, onClick = () => appendStories(STORY_PAGE_SIZE)) => {
     const canvas = btn.querySelector('canvas');
     let gl = null;
     try { gl = canvas.getContext('webgl2', { antialias: false, alpha: true }); } catch (e) { gl = null; }
     if (!gl) {
         wrap.className = 'nx-show-more-wrap';
         wrap.innerHTML = "<button class=\"nx-show-more\" type=\"button\"><span class=\"nx-blob-glass\"></span><svg class=\"nx-blob-svg\" viewBox=\"0 0 210 64\" aria-hidden=\"true\"><defs><linearGradient id=\"nxBlobFill\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop class=\"nx-stop-a\" offset=\"0\"/><stop class=\"nx-stop-b\" offset=\".45\"/><stop class=\"nx-stop-c\" offset=\"1\"/></linearGradient><linearGradient id=\"nxBlobRim\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop class=\"nx-rim-a\" offset=\"0\"/><stop class=\"nx-rim-b\" offset=\".55\"/><stop class=\"nx-rim-c\" offset=\"1\"/></linearGradient><radialGradient id=\"nxBlobSpec\" cx=\".28\" cy=\".08\" r=\".75\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".75\"/><stop offset=\".45\" stop-color=\"#fff\" stop-opacity=\".16\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"nxBlobRefl\" cx=\".82\" cy=\"1\" r=\".7\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".38\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient><clipPath id=\"nxBlobClip\"><path d=\"M34 8 H112 C128 8 132 18 144 15 C154 12.5 158 4 176 2 A30 30 0 0 1 176 62 C158 60 154 51.5 144 49 C132 46 128 56 112 56 H34 A24 24 0 0 0 34 8 Z\"/></clipPath></defs><path d=\"M34 8 H112 C128 8 132 18 144 15 C154 12.5 158 4 176 2 A30 30 0 0 1 176 62 C158 60 154 51.5 144 49 C132 46 128 56 112 56 H34 A24 24 0 0 0 34 8 Z\" fill=\"url(#nxBlobFill)\"/><g clip-path=\"url(#nxBlobClip)\"><rect x=\"0\" y=\"0\" width=\"210\" height=\"64\" fill=\"url(#nxBlobSpec)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"64\" fill=\"url(#nxBlobRefl)\"/><ellipse cx=\"70\" cy=\"10\" rx=\"62\" ry=\"9\" fill=\"#fff\" opacity=\".34\"/><ellipse cx=\"178\" cy=\"9\" rx=\"24\" ry=\"7\" fill=\"#fff\" opacity=\".30\"/><path d=\"M34 8 H112 C128 8 132 18 144 15 C154 12.5 158 4 176 2 A30 30 0 0 1 176 62 C158 60 154 51.5 144 49 C132 46 128 56 112 56 H34 A24 24 0 0 0 34 8 Z\" fill=\"none\" stroke=\"rgba(120,200,255,.35)\" stroke-width=\"2.4\" transform=\"translate(-1.1,0)\"/><path d=\"M34 8 H112 C128 8 132 18 144 15 C154 12.5 158 4 176 2 A30 30 0 0 1 176 62 C158 60 154 51.5 144 49 C132 46 128 56 112 56 H34 A24 24 0 0 0 34 8 Z\" fill=\"none\" stroke=\"rgba(255,170,140,.30)\" stroke-width=\"2.4\" transform=\"translate(1.1,0)\"/></g><path d=\"M34 8 H112 C128 8 132 18 144 15 C154 12.5 158 4 176 2 A30 30 0 0 1 176 62 C158 60 154 51.5 144 49 C132 46 128 56 112 56 H34 A24 24 0 0 0 34 8 Z\" fill=\"none\" stroke=\"url(#nxBlobRim)\" stroke-width=\"1.2\"/></svg><span class=\"nx-blob-label\">Show more</span><span class=\"nx-blob-arrow\"><svg viewBox=\"0 0 24 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4l9 8 9-8\"/></svg></span></button>";
-        wrap.querySelector('button').addEventListener('click', () => appendStories(STORY_PAGE_SIZE));
+        wrap.querySelector('button').addEventListener('click', onClick);
         return;
     }
     const start = [141,33.5];
@@ -2689,6 +2696,64 @@ const renderStoryGrid = (items, preserveShown = false) => {
     appendStories(target);
 };
 
+/* Related cards at the bottom of article pages (Monu, 28 Dec): same
+   category/topic first (existing score), first 6 shown, liquid-glass
+   Show More below loads 6 more related per click. Job cards in the
+   related list always render in pairs of two, across chunks. */
+const RELATED_PAGE_SIZE = 6;
+let relatedItems = [];
+let relatedShown = 0;
+let relatedPulledJobIds = new Set();
+let relatedShownJobIds = new Set();
+let relatedShowMoreWrap = null;
+const findRelatedJobMate = pending => {
+    for (let i = relatedShown; i < relatedItems.length; i += 1) {
+        const article = relatedItems[i];
+        if (article.category !== 'Jobs' || relatedPulledJobIds.has(article.id) || relatedShownJobIds.has(article.id)) continue;
+        const mate = jobById(article.id);
+        if (mate && mate.id !== pending.id) { relatedPulledJobIds.add(mate.id); return mate; }
+    }
+    const spare = jobs.find(job => job.id !== pending.id && !relatedShownJobIds.has(job.id));
+    if (spare) return spare;
+    return jobs.find(job => job.id !== pending.id) || null;
+};
+const relatedCardsWithJobPairs = items => {
+    const cards = []; let pendingJob = null; let pendingAt = -1;
+    items.forEach((article, index) => {
+        const job = article.category === 'Jobs' ? jobById(article.id) : null;
+        if (!job) { cards.push(articleCardTemplate(article, index)); return; }
+        relatedShownJobIds.add(job.id);
+        if (pendingJob) { cards[pendingAt] = jobPairStack([pendingJob, job]); pendingJob = null; pendingAt = -1; }
+        else { pendingJob = job; pendingAt = cards.length; cards.push(''); }
+    });
+    if (pendingJob) {
+        const mate = findRelatedJobMate(pendingJob);
+        if (mate) relatedShownJobIds.add(mate.id);
+        cards[pendingAt] = mate ? jobPairStack([pendingJob, mate]) : jobPairStack([pendingJob, pendingJob]);
+    }
+    return cards;
+};
+const syncRelatedShowMoreButton = () => {
+    if (!relatedShowMoreWrap) return;
+    const remaining = relatedItems.slice(relatedShown).filter(article => !relatedPulledJobIds.has(article.id)).length;
+    relatedShowMoreWrap.hidden = remaining <= 0;
+    relatedShowMoreWrap.querySelector('button').setAttribute('aria-label', `Show more related articles, ${remaining} remaining`);
+};
+const appendRelated = (count) => {
+    const next = [];
+    while (next.length < count && relatedShown < relatedItems.length) {
+        const article = relatedItems[relatedShown];
+        relatedShown += 1;
+        if (!relatedPulledJobIds.has(article.id)) next.push(article);
+    }
+    if (next.length) {
+        relatedGrid.insertAdjacentHTML('beforeend', relatedCardsWithJobPairs(next).join(''));
+        syncSaveButtons();
+        syncJobSaveButtons();
+        scheduleJobStackHeight();
+    }
+    syncRelatedShowMoreButton();
+};
 const renderRelatedArticles = () => {
     if (!relatedGrid) return;
     const currentId = getCurrentArticleId();
@@ -2704,16 +2769,25 @@ const renderRelatedArticles = () => {
         wordsOf(a).forEach(w => { if (currentWords.has(w)) n += 1; });
         return n;
     };
-    const related = articles
+    relatedItems = articles
         .filter(article => article.id !== currentId)
         .map(article => ({ article, s: score(article) }))
         .sort((x, y) => y.s - x.s)
-        .slice(0, 6)
         .map(x => x.article);
-    relatedGrid.innerHTML = related.length
-        ? related.map(articleCardTemplate).join('')
-        : '<p class="empty-state">More published NewsXphere articles will appear here automatically.</p>';
-    syncSaveButtons();
+    relatedShown = 0;
+    relatedPulledJobIds = new Set();
+    relatedShownJobIds = new Set();
+    relatedGrid.innerHTML = '';
+    if (!relatedItems.length) {
+        relatedGrid.innerHTML = '<p class="empty-state">More published NewsXphere articles will appear here automatically.</p>';
+        if (relatedShowMoreWrap) relatedShowMoreWrap.hidden = true;
+        return;
+    }
+    if (!relatedShowMoreWrap) {
+        relatedShowMoreWrap = createShowMoreButton(() => appendRelated(RELATED_PAGE_SIZE));
+        relatedGrid.after(relatedShowMoreWrap);
+    }
+    appendRelated(RELATED_PAGE_SIZE);
 };
 
 const savedTimeKey = key => `newsxphere-save-at-${key}`;
