@@ -1,5 +1,5 @@
 {
-  "note": "Dark (dim) mode colour fix: shared styles.css dim overrides for .nxv editorial content and hardcoded inline article colours; scroll button dim selector. Light mode unchanged.",
-  "updated": "2026-12-28T09:45:00+05:30",
-  "version": "2026-12-28-02"
+  "note": "Dark (dim) mode Read more button: dark transparent liquid glass rgba(7,30,32,.62), cream text/chevron, reduced specular wash, dim backdrop brightness .92; size/behaviour unchanged, light mode unchanged.",
+  "updated": "2026-12-28T09:50:00+05:30",
+  "version": "2026-12-28-03"
 }
