@@ -2387,6 +2387,7 @@ const cardsWithJobPairs = items => {
         else if (jobIndex === jobItems.length) cards.push(jobPairStack([job])); // odd last job stays in place
         else pendingJob = job;
     });
+    if (pendingJob) cards.push(jobPairStack([pendingJob])); // chunk boundary: never drop a job
     return cards;
 };
 const syncJobStackHeight = () => {
@@ -2431,15 +2432,67 @@ const getFilteredArticles = (value = search ? search.value : '') => {
     });
 };
 
-const renderStoryGrid = (items) => {
+/* Homepage pagination (Monu, 28 Dec): only 6 articles load at first so the
+   page stays fast; the liquid-glass Show more button below the grid loads
+   6 more per click from the already-fetched data, no reload. Search/topic
+   filter resets to 6; background hydration preserves how many are shown.
+   Job cards keep their pair stacks inside each chunk. */
+const STORY_PAGE_SIZE = 6;
+let storyItems = [];
+let storyShown = 0;
+let showMoreWrap = null;
+const ensureShowMoreButton = () => {
+    if (showMoreWrap || !storyGrid) return showMoreWrap;
+    const style = document.createElement('style');
+    style.textContent =
+      '.nx-show-more-wrap{display:flex;justify-content:center;padding:26px 0 6px}' +
+      '.nx-show-more{border:0;background:transparent;cursor:pointer;display:flex;align-items:center;font:inherit;padding:0;filter:drop-shadow(0 12px 26px rgba(20,40,45,.20))}' +
+      '.nx-show-more .nx-more-circle,.nx-show-more .nx-more-pill{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 42%,rgba(255,255,255,.16) 100%),rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);color:#0a4f47;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.45),inset 1px 0 1px rgba(255,255,255,.35),inset -1px 0 1px rgba(255,255,255,.35),inset 0 8px 14px -8px rgba(255,255,255,.85),inset 0 -10px 16px -10px rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(255,255,255,.6)}' +
+      '.nx-show-more .nx-more-circle{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:-20px;z-index:2;flex:none}' +
+      '.nx-show-more .nx-more-pill{height:46px;border-radius:999px;display:flex;align-items:center;padding:0 26px 0 38px;font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap}' +
+      '.nx-show-more svg{width:20px;height:13px;display:block;animation:nx-cue-bounce 1.8s ease-in-out infinite}' +
+      '.nx-show-more:hover .nx-more-circle,.nx-show-more:hover .nx-more-pill{background:linear-gradient(135deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 42%,rgba(255,255,255,.22) 100%),rgba(255,255,255,.20)}' +
+      '.nx-show-more:focus-visible{outline:3px solid #c65a3a;outline-offset:4px;border-radius:999px}' +
+      '.nx-show-more .nx-more-circle::before,.nx-show-more .nx-more-pill::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 52%,rgba(255,255,255,.18) 78%,rgba(255,255,255,.42) 100%);mix-blend-mode:screen}' +
+      '.nx-show-more .nx-more-circle::after,.nx-show-more .nx-more-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 2px 0 3px -1px rgba(120,200,255,.55),inset -2px 0 3px -1px rgba(255,170,140,.50),inset 0 3px 6px -3px rgba(255,255,255,.95),inset 0 -4px 8px -4px rgba(20,60,70,.28)}' +
+      'html[data-theme="dim"] .nx-show-more .nx-more-circle,html[data-theme="dim"] .nx-show-more .nx-more-pill,html[data-theme="dark"] .nx-show-more .nx-more-circle,html[data-theme="dark"] .nx-show-more .nx-more-pill{background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 42%,rgba(255,255,255,.08) 100%),rgba(7,30,32,.62);-webkit-backdrop-filter:blur(18px) saturate(1.5) brightness(.92);backdrop-filter:blur(18px) saturate(1.5) brightness(.92);color:#fff8ec;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.20),inset 1px 0 1px rgba(255,255,255,.22),inset -1px 0 1px rgba(255,255,255,.22),inset 0 8px 14px -8px rgba(255,255,255,.38),inset 0 -10px 16px -10px rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.65)}' +
+      'html[data-theme="dim"] .nx-show-more .nx-more-circle::before,html[data-theme="dim"] .nx-show-more .nx-more-pill::before{background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 28%,rgba(255,255,255,0) 52%,rgba(255,255,255,.07) 78%,rgba(255,255,255,.16) 100%)}' +
+      '@media (prefers-reduced-motion: reduce){.nx-show-more svg{animation:none}}';
+    document.head.appendChild(style);
+    showMoreWrap = document.createElement('div');
+    showMoreWrap.className = 'nx-show-more-wrap';
+    showMoreWrap.innerHTML = '<button class="nx-show-more" type="button"><span class="nx-more-circle"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l9 8 9-8"/></svg></span><span class="nx-more-pill">Show more</span></button>';
+    storyGrid.after(showMoreWrap);
+    showMoreWrap.querySelector('button').addEventListener('click', () => appendStories(STORY_PAGE_SIZE));
+    return showMoreWrap;
+};
+const syncShowMoreButton = () => {
+    const wrap = ensureShowMoreButton();
+    if (!wrap) return;
+    const remaining = storyItems.length - storyShown;
+    wrap.hidden = remaining <= 0;
+    wrap.querySelector('button').setAttribute('aria-label', `Show more articles, ${remaining} remaining`);
+};
+const appendStories = (count) => {
+    const next = storyItems.slice(storyShown, storyShown + count);
+    if (next.length) {
+        // Job cards show pair by pair inside each chunk — homepage, Jobs filter and search alike.
+        storyGrid.insertAdjacentHTML('beforeend', cardsWithJobPairs(next).join(''));
+        storyShown += next.length;
+        syncSaveButtons();
+        syncJobSaveButtons();
+        scheduleJobStackHeight();
+    }
+    syncShowMoreButton();
+};
+const renderStoryGrid = (items, preserveShown = false) => {
     if (!storyGrid) return;
     storyGrid.dataset.ready = 'true';
-    // All job cards show, arranged pair by pair — homepage, Jobs filter and search alike.
-    const cards = cardsWithJobPairs(items);
-    storyGrid.innerHTML = cards.join('');
-    syncSaveButtons();
-    syncJobSaveButtons();
-    scheduleJobStackHeight();
+    const target = preserveShown ? Math.max(STORY_PAGE_SIZE, storyShown) : STORY_PAGE_SIZE;
+    storyItems = items;
+    storyShown = 0;
+    storyGrid.innerHTML = '';
+    appendStories(target);
 };
 
 const renderRelatedArticles = () => {
@@ -2572,9 +2625,9 @@ function renderSearchState(value = '') {
         : '';
 }
 
-function filterStories(value = search ? search.value : '') {
+function filterStories(value = search ? search.value : '', preserveShown = false) {
     visibleArticles = getFilteredArticles(value);
-    renderStoryGrid(visibleArticles);
+    renderStoryGrid(visibleArticles, preserveShown);
     setCount(visibleArticles.length);
 
     const empty = document.querySelector('#empty-state');
@@ -2650,7 +2703,7 @@ async function loadArticleData() {
     if (!body.dataset.errorPage && !body.classList.contains('results-page')) {
         const hydrate = () => hydrateArticleCardData(articles).then(updated => {
             articles = updated;
-            filterStories(search ? search.value : '');
+            filterStories(search ? search.value : '', true);
         }).catch(() => {});
         if ('requestIdleCallback' in window) window.requestIdleCallback(hydrate, { timeout: 1800 });
         else window.setTimeout(hydrate, 900);
